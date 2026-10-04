@@ -1,0 +1,21 @@
+Canonical files for the two PRML slide decks.
+
+Included:
+- .gitignore
+- README.md
+- MANIFEST.txt
+- Makefile
+- latexmkrc
+- scripts/*.sh
+- tex/decision-theory.tex
+- tex/linear-regression.tex
+- figures/*.tex
+- pdf/decision-theory.pdf
+- pdf/linear-regression.pdf
+
+Ignored local files and directories:
+- .tooling/
+- build/
+- missfont.log
+- poetry.toml
+- local Agent handoff and review files

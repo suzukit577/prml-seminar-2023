@@ -1,0 +1,12 @@
+.DS_Store
+.tooling/
+build/
+missfont.log
+poetry.toml
+
+# ローカルの Agent 指示とレビュー成果物
+.publication-review-request.md
+.ai/reviews/
+.agent-handoff.md
+CLAUDE.local.md
+.claude/settings.local.json

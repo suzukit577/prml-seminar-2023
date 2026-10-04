@@ -1,0 +1,64 @@
+% Haar wavelets for m=0,1 and n=0,1,2, with common panel scales.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\def\HaarPanel#1#2#3#4#5{%
+  \begin{scope}[xshift=#4cm,yshift=#5cm,x=1.22cm,y=.80cm]
+    \pgfmathsetmacro{\a}{#2/(2^#1)}
+    \pgfmathsetmacro{\h}{1/(2^#1)}
+    \pgfmathsetmacro{\c}{\a+\h/2}
+    \pgfmathsetmacro{\b}{\a+\h}
+    \pgfmathsetmacro{\amp}{2^(#1/2)}
+    \draw[axis,-{Latex[length=1.6mm,width=1.1mm]}] (-.20,0)--(3.35,0);
+    \draw[guide] (0,-1.65)--(0,1.65);
+    \foreach \t in {0,1,2,3}{
+      \draw[axis] (\t,-.07)--(\t,.07);
+      \node[ticktext,anchor=north] at (\t,-1.80) {$\t$};
+    }
+    \node[labeltext,anchor=west] at (3.38,0) {$t$};
+    \draw[guide] (-.065,\amp)--(.065,\amp);
+    \draw[guide] (-.065,-\amp)--(.065,-\amp);
+    \ifnum#1=0
+      \node[ticktext,anchor=east] at (-.11,\amp) {$1$};
+      \node[ticktext,anchor=east] at (-.11,-\amp) {$-1$};
+      \ifnum#2=0
+        \node[labeltext,font=\fontsize{12}{14}\selectfont] at (1.45,2.26)
+          {$\psi_{0,0}(t)=\psi(t)$};
+      \else
+        \node[labeltext,font=\fontsize{12}{14}\selectfont] at (1.45,2.26)
+          {$\psi_{0,#2}(t)=\psi(t-#2)$};
+      \fi
+    \else
+      \node[ticktext,anchor=east] at (-.11,\amp) {$\sqrt{2}$};
+      \node[ticktext,anchor=east] at (-.11,-\amp) {$-\sqrt{2}$};
+      \ifnum#2=0
+        \node[labeltext,font=\fontsize{12}{14}\selectfont] at (1.45,2.26)
+          {$\psi_{1,0}(t)=2^{1/2}\psi(2t)$};
+      \else
+        \node[labeltext,font=\fontsize{12}{14}\selectfont] at (1.45,2.26)
+          {$\psi_{1,#2}(t)=2^{1/2}\psi(2t-#2)$};
+      \fi
+    \fi
+    \draw[#3!45,line width=.50pt,dash pattern=on 1.4pt off 1.4pt,
+      shorten <=1.7pt,shorten >=1.7pt] (\a,0)--(\a,\amp);
+    \draw[#3!45,line width=.50pt,dash pattern=on 1.4pt off 1.4pt,
+      shorten <=1.7pt,shorten >=1.7pt] (\c,\amp)--(\c,-\amp);
+    \draw[#3!45,line width=.50pt,dash pattern=on 1.4pt off 1.4pt,
+      shorten <=1.7pt,shorten >=1.7pt] (\b,-\amp)--(\b,0);
+    \draw[#3,line width=.90pt] (-.20,0)--(\a,0);
+    \draw[#3,line width=.90pt] (\b,0)--(3.18,0);
+    \draw[#3,line width=1.35pt] (\a,\amp)--(\c,\amp);
+    \draw[#3,line width=1.35pt] (\c,-\amp)--(\b,-\amp);
+    \foreach \p in {(\a,0),(\c,\amp),(\b,-\amp)}
+      \draw[draw=#3,fill=white,line width=.70pt] \p circle[radius=1.6pt];
+    \foreach \p in {(\a,\amp),(\c,-\amp),(\b,0)}
+      \fill[#3] \p circle[radius=1.7pt];
+  \end{scope}%
+}
+\HaarPanel{0}{0}{Blue}{0}{0}
+\HaarPanel{0}{1}{Blue}{5.55}{0}
+\HaarPanel{0}{2}{Blue}{11.10}{0}
+\HaarPanel{1}{0}{Teal}{0}{-4.28}
+\HaarPanel{1}{1}{Teal}{5.55}{-4.28}
+\HaarPanel{1}{2}{Teal}{11.10}{-4.28}
+\pgfresetboundingbox
+\path[use as bounding box] (-1.006,-6.18) rectangle (15.644,2.16);
+\end{tikzpicture}%

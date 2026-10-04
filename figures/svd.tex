@@ -1,0 +1,62 @@
+% Clockwise factorisation path V* -> Sigma -> U, with tracked vectors.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={labeltext,font=\fontsize{14}{17}\selectfont}]
+\def\r{.86}
+\def\sone{1.50}
+\def\stwo{.70}
+\def\vangle{-35}
+\def\uangle{25}
+\pgfmathsetmacro{\maj}{\r*\sone}
+\pgfmathsetmacro{\minor}{\r*\stwo}
+\pgfmathsetmacro{\vx}{\r*cos(\vangle)}
+\pgfmathsetmacro{\vy}{\r*sin(\vangle)}
+\pgfmathsetmacro{\wx}{-\r*sin(\vangle)}
+\pgfmathsetmacro{\wy}{\r*cos(\vangle)}
+\pgfmathsetmacro{\sx}{\sone*\vx}
+\pgfmathsetmacro{\sy}{\stwo*\vy}
+\pgfmathsetmacro{\tx}{\sone*\wx}
+\pgfmathsetmacro{\ty}{\stwo*\wy}
+\tikzset{
+  tracked/.style={line width=1.40pt,-{Latex[length=2.55mm,width=1.65mm]}},
+  object/.style={draw=Guide,line width=.75pt,fill=ObjectFill,fill opacity=.60},
+  principal/.style={draw=Guide,line width=.7pt,dash pattern=on 2pt off 1.8pt}
+}
+
+\begin{scope}
+  \path[object] (0,0) circle[radius=\r cm];
+  \draw[tracked,Blue] (0,0)--(\r,0);
+  \draw[tracked,Orange] (0,0)--(0,\r);
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+  \path[object] (0,0) circle[radius=\r cm];
+  \draw[tracked,Blue] (0,0)--(\vx,\vy);
+  \draw[tracked,Orange] (0,0)--(\wx,\wy);
+\end{scope}
+\begin{scope}[xshift=5.0cm,yshift=-3.85cm]
+  \path[object] (0,0) ellipse[x radius=\maj cm,y radius=\minor cm];
+  \draw[principal] (-\maj,0)--(\maj,0);
+  \draw[principal] (0,-\minor)--(0,\minor);
+  \draw[tracked,Blue] (0,0)--(\sx,\sy);
+  \draw[tracked,Orange] (0,0)--(\tx,\ty);
+  \node[anchor=west,font=\fontsize{12}{14}\selectfont] at (1.35,0) {$\sigma_1$};
+  \node[anchor=east,font=\fontsize{12}{14}\selectfont] at (-.17,.72) {$\sigma_2$};
+\end{scope}
+\begin{scope}[yshift=-3.85cm]
+  \begin{scope}[rotate=\uangle]
+    \path[object] (0,0) ellipse[x radius=\maj cm,y radius=\minor cm];
+    \draw[principal] (-\maj,0)--(\maj,0);
+    \draw[principal] (0,-\minor)--(0,\minor);
+    \draw[tracked,Blue] (0,0)--(\sx,\sy);
+    \draw[tracked,Orange] (0,0)--(\tx,\ty);
+  \end{scope}
+\end{scope}
+
+\draw[map] (1.13,0)--(3.86,0) node[midway,above=5pt] {$V^*$};
+\draw[map] (5,-1.11)--(5,-2.80) node[midway,right=5pt] {$\Sigma$};
+\draw[map] (3.41,-3.85)--(1.53,-3.85) node[midway,above=5pt] {$U$};
+\draw[map,dash pattern=on 3.2pt off 2.4pt] (0,-1.12)--(0,-2.82)
+  node[midway,left=6pt] {$M$};
+\node[font=\fontsize{17}{21}\selectfont] at (2.5,-5.31) {$M=U\Sigma V^*$};
+\pgfresetboundingbox
+\path[use as bounding box] (-1.95,-5.85) rectangle (6.95,1.13);
+\end{tikzpicture}%

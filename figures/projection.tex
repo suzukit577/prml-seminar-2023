@@ -1,0 +1,46 @@
+% Orthogonal projection of a vector in R^3 onto a two-dimensional plane.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={labeltext,font=\fontsize{15}{18}\selectfont}]
+\coordinate (O) at (0,0);
+\coordinate (Fone) at (3.2,0);
+\coordinate (Ftwo) at (-1.625,1.30);
+\coordinate (Y) at (1.8375,.65);
+\coordinate (T) at (1.8375,3.30);
+\coordinate (A) at (-.41,-.312);
+\coordinate (B) at (4.59,-.312);
+\coordinate (C) at (2.12,1.664);
+\coordinate (D) at (-2.88,1.664);
+
+\path[name path=edge] (D)--(C);
+\path[name path=target] (O)--(T);
+\path[name path=residual] (Y)--(T);
+\path[name intersections={of=edge and target,by=I}];
+\path[name intersections={of=edge and residual,by=J}];
+\draw[Guide,line width=.80pt] (D)--(A)--(B)--(C);
+\draw[Guide,line width=.80pt] (D)--($(I)!2.2pt!(D)$);
+\draw[Guide,line width=.80pt] ($(I)!2.2pt!(C)$)--($(J)!2.2pt!(D)$);
+\draw[Guide,line width=.80pt] ($(J)!2.2pt!(C)$)--(C);
+\node[anchor=south west] at (-2.81,1.70) {$\mathcal S$};
+
+\draw[vector,Red,line width=1.30pt] (O)--(Fone);
+\draw[vector,Red,line width=1.30pt] (O)--(Ftwo);
+\draw[vector,Blue,line width=1.85pt] (O)--(Y);
+\draw[Ink,line width=1.05pt,dash pattern=on 3.0pt off 2.4pt,
+  -{Latex[length=2.6mm,width=1.75mm]}] (Y)--(T);
+\draw[vector,Green,line width=1.85pt] (O)--(T);
+
+\draw[Guide,line width=.65pt] (Y)--++(.41,0);
+\draw[Ink,line width=.75pt]
+  ($(Y)+(.23,0)$)--($(Y)+(.23,.23)$)--($(Y)+(0,.23)$);
+\fill[Ink] (O) circle[radius=1.5pt];
+\node[Red,anchor=south] at (2.86,.11) {$\boldsymbol{\varphi}_1$};
+\node[Red,anchor=west] at (-1.42,1.28) {$\boldsymbol{\varphi}_2$};
+\node[Blue,anchor=north west] at (1.91,.55) {$\mathbf y$};
+\node[Green,anchor=south west] at (1.90,3.27) {$\mathbf t$};
+\node[Ink,anchor=west,font=\fontsize{13.5}{16}\selectfont]
+  at (1.99,2.43) {$\mathbf t-\mathbf y$};
+\node[Ink,font=\fontsize{12.5}{15}\selectfont]
+  at (.87,-.94) {$\mathbf y=\Phi\mathbf w_{\mathrm{ML}}\in\mathcal S$};
+\pgfresetboundingbox
+\path[use as bounding box] (-3.005,-1.30) rectangle (4.745,3.85);
+\end{tikzpicture}%

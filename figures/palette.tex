@@ -1,0 +1,41 @@
+% Vector-only figures. No imported images and no background panels.
+\usetikzlibrary{arrows.meta,calc,intersections,decorations.pathreplacing}
+
+\definecolor{Ink}{HTML}{24343B}
+\definecolor{Guide}{HTML}{86949B}
+\definecolor{Blue}{HTML}{2864B7}
+\definecolor{Red}{HTML}{C74646}
+\definecolor{Green}{HTML}{258852}
+\definecolor{Teal}{HTML}{16858B}
+\definecolor{Orange}{HTML}{C26B21}
+\definecolor{Purple}{HTML}{8056A4}
+\definecolor{Olive}{HTML}{788C29}
+\definecolor{BlueArea}{HTML}{7199DE}
+\definecolor{GreenArea}{HTML}{73C18C}
+\definecolor{RedArea}{HTML}{EB8A86}
+\definecolor{ObjectFill}{HTML}{DBE7F2}
+
+\tikzset{
+  axis/.style={draw=Ink,line width=.70pt},
+  guide/.style={draw=Guide,line width=.5pt},
+  curve/.style={line width=1.10pt},
+  vector/.style={line width=1.65pt,-{Latex[length=3.0mm,width=2.05mm]}},
+  map/.style={draw=Ink,line width=.95pt,-{Latex[length=2.65mm,width=1.8mm]}},
+  labeltext/.style={text=Ink,font=\fontsize{12}{14}\selectfont,inner sep=2pt},
+  ticktext/.style={text=Ink,font=\fontsize{10}{12}\selectfont,inner sep=1pt}
+}
+
+% Stable logistic function, using only non-positive exponential arguments.
+\pgfmathdeclarefunction{stablelogistic}{1}{%
+  \pgfmathparse{ifthenelse(#1<0,
+    exp(-abs(#1))/(1+exp(-abs(#1))),
+    1/(1+exp(-abs(#1))))}%
+}
+
+% Two illustrative, equally weighted, normal joint densities.
+\pgfmathdeclarefunction{jointone}{1}{%
+  \pgfmathparse{exp(-0.5*((#1+0.85)/0.95)^2)/(2*0.95*sqrt(2*pi))}%
+}
+\pgfmathdeclarefunction{jointtwo}{1}{%
+  \pgfmathparse{exp(-0.5*((#1-0.85)/0.95)^2)/(2*0.95*sqrt(2*pi))}%
+}

@@ -1,0 +1,43 @@
+% Classification error: blue to the right of xhat; red and green to its left.
+\begin{tikzpicture}[x=1.35cm,y=18.8cm,line cap=round,line join=round,
+  every node/.style={labeltext,font=\fontsize{15}{18}\selectfont}]
+\def\xmin{-3.70}
+\def\xmax{3.70}
+\def\xzero{0}
+\def\xhat{.75}
+
+\path[fill=GreenArea,fill opacity=.80,draw=none]
+  (\xmin,0)--plot[domain=\xmin:0,samples=91] (\x,{jointtwo(\x)})
+  --plot[domain=0:\xhat,samples=51] (\x,{jointone(\x)})
+  --(\xhat,0)--cycle;
+\path[fill=RedArea,fill opacity=.88,draw=none]
+  (0,{jointtwo(0)})
+  --plot[domain=0:\xhat,samples=61] (\x,{jointtwo(\x)})
+  --(\xhat,{jointone(\xhat)})
+  --plot[domain=\xhat:0,samples=61] (\x,{jointone(\x)})--cycle;
+\path[fill=BlueArea,fill opacity=.88,draw=none]
+  (\xhat,0)--plot[domain=\xhat:\xmax,samples=101] (\x,{jointone(\x)})
+  --(\xmax,0)--cycle;
+
+\draw[Ink,line width=1.25pt] plot[domain=\xmin:\xmax,samples=201]
+  (\x,{jointone(\x)});
+\draw[Ink,line width=1.25pt] plot[domain=\xmin:\xmax,samples=201]
+  (\x,{jointtwo(\x)});
+\draw[Ink,line width=.9pt,dash pattern=on 3.2pt off 2.6pt] (0,0)--(0,.262);
+\draw[Ink,line width=.9pt] (\xhat,0)--(\xhat,.262);
+\fill[Ink] (0,{jointone(0)}) circle[radius=1.5pt];
+\draw[axis,-{Latex[length=2.5mm,width=1.8mm]}] (\xmin,0)--(3.87,0);
+\draw[axis,-{Latex[length=2.5mm,width=1.8mm]}] (\xmin,0)--(\xmin,.278);
+\node[anchor=south] at (0,.266) {$x_0$};
+\node[anchor=south] at (\xhat,.266) {$\widehat{x}$};
+\node[anchor=south] at (-1.48,.220) {$p(x,\mathcal C_1)$};
+\node[anchor=south] at (1.93,.220) {$p(x,\mathcal C_2)$};
+\node[anchor=west] at (3.88,0) {$x$};
+
+\draw[Ink,line width=.85pt,{Latex[length=2.1mm,width=1.5mm]}-{Latex[length=2.1mm,width=1.5mm]}]
+  (\xmin,-.020)--(\xhat,-.020);
+\draw[Ink,line width=.85pt,{Latex[length=2.1mm,width=1.5mm]}-{Latex[length=2.1mm,width=1.5mm]}]
+  (\xhat,-.020)--(\xmax,-.020);
+\node[anchor=north] at ({(\xmin+\xhat)/2},-.028) {$\mathcal R_1$};
+\node[anchor=north] at ({(\xhat+\xmax)/2},-.028) {$\mathcal R_2$};
+\end{tikzpicture}%

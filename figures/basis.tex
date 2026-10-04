@@ -1,0 +1,77 @@
+% Polynomial, Gaussian and sigmoid basis-function families.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\begin{scope}[x=2.18cm,y=1.53cm]
+  \draw[Guide!38,line width=.40pt] (-1,0)--(1,0);
+  \begin{scope}
+    \clip (-1,-1.06) rectangle (1,1.08);
+    \foreach \j/\col in {0/Ink,1/Blue,2/Teal,3/Red,4/Purple,5/Olive,6/Orange}{
+      \draw[curve,\col] plot[domain=-1:1,samples=101] (\x,{(\x)^\j});
+    }
+  \end{scope}
+  \draw[axis] (-1,-1.12)--(1.07,-1.12);
+  \draw[axis] (-1,-1.12)--(-1,1.12);
+  \foreach \t in {-1,0,1}{
+    \draw[axis] (\t,-1.12)--++(0,-.045);
+    \node[ticktext,anchor=north] at (\t,-1.24) {$\t$};
+    \draw[axis] (-1,\t)--++(-.025,0);
+    \node[ticktext,anchor=east] at (-1.06,\t) {$\t$};
+  }
+  \node[labeltext,anchor=north] at (1.13,-1.19) {$x$};
+\end{scope}
+
+\begin{scope}[xshift=5.85cm,yshift=-1.53cm,x=2.18cm,y=3.06cm]
+  \begin{scope}
+    \clip (-1,-.02) rectangle (1,1.06);
+    \foreach \j/\col in {0/Ink,1/Blue,2/Teal,3/Red,4/Purple,5/Olive,6/Orange}{
+      \pgfmathsetmacro{\mu}{-1+\j/3}
+      \draw[curve,\col] plot[domain=-1:1,samples=121]
+        (\x,{exp(-.5*((\x-\mu)/.24)^2)});
+    }
+  \end{scope}
+  \draw[axis] (-1,-.06)--(1.07,-.06);
+  \draw[axis] (-1,-.06)--(-1,1.06);
+  \foreach \t in {-1,0,1}{
+    \draw[axis] (\t,-.06)--++(0,-.0225);
+    \node[ticktext,anchor=north] at (\t,-.12) {$\t$};
+  }
+  \foreach \t/\lab in {0/0,.5/0.5,1/1}{
+    \draw[axis] (-1,\t)--++(-.025,0);
+    \node[ticktext,anchor=east] at (-1.06,\t) {$\lab$};
+  }
+  \node[labeltext,anchor=north] at (1.13,-.095) {$x$};
+\end{scope}
+
+\begin{scope}[xshift=11.70cm,yshift=-1.53cm,x=2.18cm,y=3.06cm]
+  \begin{scope}
+    \clip (-1,-.02) rectangle (1,1.06);
+    \foreach \j/\col in {0/Ink,1/Blue,2/Teal,3/Red,4/Purple,5/Olive,6/Orange}{
+      \pgfmathsetmacro{\mu}{-1+\j/3}
+      \draw[curve,\col] plot[domain=-1:1,samples=121]
+        (\x,{stablelogistic((\x-\mu)/.14)});
+    }
+  \end{scope}
+  \draw[axis] (-1,-.06)--(1.07,-.06);
+  \draw[axis] (-1,-.06)--(-1,1.06);
+  \foreach \t in {-1,0,1}{
+    \draw[axis] (\t,-.06)--++(0,-.0225);
+    \node[ticktext,anchor=north] at (\t,-.12) {$\t$};
+  }
+  \foreach \t/\lab in {0/0,.5/0.5,1/1}{
+    \draw[axis] (-1,\t)--++(-.025,0);
+    \node[ticktext,anchor=east] at (-1.06,\t) {$\lab$};
+  }
+  \node[labeltext,anchor=north] at (1.13,-.095) {$x$};
+\end{scope}
+
+\node[font=\normalsize,anchor=base,inner sep=2pt] at (0,-2.80) {\BasisCaptionOne};
+\node[font=\normalsize,anchor=base,inner sep=2pt] at (5.85,-2.80) {\BasisCaptionTwo};
+\node[font=\normalsize,anchor=base,inner sep=2pt] at (11.70,-2.80) {\BasisCaptionThree};
+\node[labeltext,font=\fontsize{11.5}{14}\selectfont,anchor=base] at (0,-3.60)
+  {$\phi_j(x)=x^j$};
+\node[labeltext,font=\fontsize{11.5}{14}\selectfont,anchor=base] at (5.85,-3.60)
+  {$\displaystyle\phi_j(x)=\exp\!\left[-\frac{(x-\mu_j)^2}{2s^2}\right]$};
+\node[labeltext,font=\fontsize{11.5}{14}\selectfont,anchor=base] at (11.70,-3.60)
+  {$\displaystyle\phi_j(x)=\sigma\!\left(\frac{x-\mu_j}{s}\right)$};
+\pgfresetboundingbox
+\path[use as bounding box] (-2.925,-4.10) rectangle (14.625,1.90);
+\end{tikzpicture}%
