@@ -1,17 +1,22 @@
-Canonical files for the two PRML slide decks.
+Files for the English and Japanese editions of both PRML slide decks.
 
 Included:
 - .gitignore
 - README.md
+- README.ja.md
 - MANIFEST.txt
 - Makefile
 - latexmkrc
 - scripts/*.sh
 - tex/decision-theory.tex
+- tex/decision-theory.ja.tex
 - tex/linear-regression.tex
+- tex/linear-regression.ja.tex
 - figures/*.tex
 - pdf/decision-theory.pdf
+- pdf/decision-theory.ja.pdf
 - pdf/linear-regression.pdf
+- pdf/linear-regression.ja.pdf
 
 Ignored local files and directories:
 - .tooling/

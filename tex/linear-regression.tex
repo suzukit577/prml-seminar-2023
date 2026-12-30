@@ -1,12 +1,12 @@
-\documentclass[uplatex,11pt,dvipdfmx,aspectratio=169,unicode,t]{beamer}
+\documentclass[uplatex,10pt,dvipdfmx,aspectratio=169,unicode,t]{beamer}
 
-% 和文用
+% Japanese typesetting
 \usepackage[utf8]{inputenc}
 \usepackage{bxdpx-beamer}
 \usepackage{pxjahyper}
-\usepackage{minijs} % 和文用
+\usepackage{minijs} % Japanese classes
 %\usefonttheme{serif}
-\renewcommand{\kanjifamilydefault}{\gtdefault} % 和文用
+\renewcommand{\kanjifamilydefault}{\gtdefault} % Use Gothic for Japanese
 \usepackage{mathtools}
 \usepackage{amssymb}
 \usepackage{epic,eepic}
@@ -26,33 +26,33 @@
 \usepackage{url}
 \usepackage{paralist}
 
-% スライドの見た目
+% Slide theme
 \usetheme[
-    block=fill, % ブロックに背景をつける
-    progressbar=foot, % 各スライドの下にプログレスバー
-    numbering=fraction % 合計ページ数を表示
+    block=fill, % Fill blocks
+    progressbar=foot, % Show progress at the foot
+    numbering=fraction % Include the total slide count
 ]{metropolis}
 %\setbeamercolor{structure}{fg=blue}
-\usefonttheme{professionalfonts} % 数式のフォント設定
-\setbeamertemplate{frametitle}[default] % フレームタイトルの色(?)
-\setbeamertemplate{navigation symbols}{} % プログレスバーを非表示
-\setbeamercovered{transparent} % 好みに応じてどうぞ(?)
-\setbeamertemplate{footline}[page number] % ページ下部にページ番号を表示
+\usefonttheme{professionalfonts} % Keep math fonts
+\setbeamertemplate{frametitle}[default] % Default frame titles
+\setbeamertemplate{navigation symbols}{} % Hide navigation symbols
+\setbeamercovered{transparent} % Show covered content faintly
+\setbeamertemplate{footline}[page number] % Page number in footer
 \setbeamerfont{footline}{size=\normalsize,series=\bfseries} %
-\setbeamercolor{footline}{fg=black,bg=black} % footlineの色？
+\setbeamercolor{footline}{fg=black,bg=black} % Footer colors
 
-% ブロックの色
-\setbeamercolor{block title} % ブロックのタイトル部分の色
-{fg=black, bg=white!80!black} % fg: 文字色, bg: 背景色
-\setbeamercolor{block body} % ブロックの中身の色
-{fg=black, bg=black!10!white} % fg: 文字色, bg: 背景色
+% Block colors
+\setbeamercolor{block title} % Title colors
+{fg=black, bg=white!80!black} % Text and background
+\setbeamercolor{block body} % Body colors
+{fg=black, bg=black!10!white} % Text and background
 
-% ページ番号
+% Page numbers
 \setbeamerfont{frame numbering}{size=\large}
 
-% 図表のキャプション設定
+% Captions
 \renewcommand{\figurename}{}
-\renewcommand{\tablename}
+\renewcommand{\tablename}{}
 %\newcommand{\backupbegin}{
 %   \newcounter{framenumberappendix}
 %   \setcounter{framenumberappendix}{\value{framenumber}}
@@ -62,24 +62,24 @@
 %   \addtocounter{framenumber}{\value{framenumberappendix}}
 %}
 
-% フォント基本設定
-\usepackage[T1]{fontenc}%8bit フォント
-\usepackage{textcomp}%欧文フォントの追加
-\usepackage[utf8]{inputenc}%文字コードをUTF-8
-\usepackage{otf}%otfパッケージ
-%\usepackage{lxfonts}%数式・英文ローマン体を Lxfont にする
-%\usepackage{bm}%数式太字
+% Fonts
+\usepackage{lmodern}\usepackage[T1]{fontenc}% 8-bit encoding
+\usepackage{textcomp}% Additional symbols
+\usepackage[utf8]{inputenc}% UTF-8 input
+\usepackage{otf}% OpenType support
+%\usepackage{lxfonts}% Lx fonts
+%\usepackage{bm}% Bold math
 %%%%%%%%%%
 \allowdisplaybreaks[4]
 \setbeamertemplate{enumerate items}[default]
 
-% 目次のフォントサイズ
+% Outline font size
 \setbeamerfont{section number projected}{size=\normalsize}
 \setbeamerfont{section in toc}{size=\normalsize}
 \setbeamerfont{subsection number projected}{size=\footnotesize}
 \setbeamerfont{subsection in toc}{size=\footnotesize}
 
-% % セクションページの設定
+% % Section pages
 % \makeatletter
 % \setbeamertemplate{section page}{
 %     \centering
@@ -101,9 +101,9 @@
 % }
 % \makeatother
 
-% \metroset{sectionpage=simple} % セクションページの設定その2
+% \metroset{sectionpage=simple} % Alternate section pages
 
-% 数式の定義環境
+% Theorem environments
 \captionsetup{compatibility=false}
 \setbeamertemplate{theorems}[numbered]
 \newtheorem{dfn}{Definition}
@@ -116,12 +116,12 @@
 \newtheorem{claim}{Claim}
 \def\co{\colon\thinspace}
 
-% 数式番号の設定
+% Equation numbering
 \numberwithin{equation}{section}
-% 参照する数式のみナンバリングする
+% Number only equations referenced in the text
 \mathtoolsset{showonlyrefs=true}
 
-% コマンドの設定
+% Notation
 \newcommand{\BC}{\mathbb{C}}
 \newcommand{\BE}{\mathbb{E}}
 \newcommand{\BK}{\mathbb{K}}
@@ -174,84 +174,87 @@
     ]{}{StrobeMediaPlayback.swf}
 }
 
-% セクションごとの目次ページの設定
+% Show an outline before each section
 \AtBeginSection[]{
     \begin{frame}\frametitle{Outline}
         \tableofcontents[currentsection]
     \end{frame}
 }
 
-\title{PRML輪読会\\線形回帰モデル (3.1.1 節 -- 3.1.2 節)}
+\title{PRML reading group\\Linear regression models (Sections 3.1.1--3.1.2)}
 \author{suzukit577}
 \institute{}
-\date{2023年6月--7月}
+\date{June--July 2023}
 
 \begin{document}
 
-\begin{frame}[plain]
-    \titlepage
+\begin{frame}[plain,c]
+    \usebeamertemplate*{title}
+    \usebeamertemplate*{title separator}
+    \usebeamertemplate*{author}
+    \usebeamertemplate*{date}
 \end{frame}
 
 \begin{frame}\frametitle{Outline}
     \tableofcontents
 \end{frame}
 
-\section{線形基底関数モデル}
+\section{Linear basis function models}
 
-\begin{frame}{回帰分析の問題設定および線形回帰モデルの概要}
-    訓練データ: $(\bs{x}_{1}, t_{1}),\ldots,(\bs{x}_{N}, t_{N}),\ \bs{x}_{i} \in \BR^{D},\ t_{i} \in \BR.$
+\begin{frame}{Regression and linear models}
+    The training data are $(\bs{x}_{1}, t_{1}),\ldots,(\bs{x}_{N}, t_{N}),\ \bs{x}_{i} \in \BR^{D},\ t_{i} \in \BR.$
     \begin{equation}
-        t = \underset{\text{function}}{y(\bs{x})} + \underset{\text{r.v.: error}}{\varepsilon} \quad \longrightarrow \quad \text{関数}\ y\ \text{を推定}
+        t = \underset{\text{function}}{y(\bs{x})} + \underset{\text{random error}}{\varepsilon} \quad \longrightarrow \quad \text{estimate}\ y
     \end{equation}
     \vspace{-11pt}
     \begin{itemize}
-        \item 線形回帰モデル: 入力変数 (に対する非線形変換) の\underline{線形結合}により $t$ を予測
+        \item Linear regression predicts $t$ with a \underline{linear combination} of features.
         \begin{itemize}
-            \item[-] 線形結合のパラメータ $\bs{w}$ に関しては線形 $\longrightarrow$ 解析が容易
-            \item[-] 入力変数に関しては非線形 $\longrightarrow$ モデルの表現力が高い
+            \item[-] Linear in the weights $\bs{w}$ $\longrightarrow$ easy to analyze
+            \item[-] Nonlinear transformations of the inputs $\longrightarrow$ more flexible predictions
         \end{itemize}
-        \item 回帰モデルの構成法
+        \item Two ways to construct a regression model
         \begin{itemize}
-            \item[-] 関数 $y \colon \BR^{D} \ni \bs{x} \longmapsto t \in \BR$ を直接構成
+            \item[-] Construct $y \colon \BR^{D} \ni \bs{x} \longmapsto t \in \BR$ directly.
             \begin{itemize}
-                \item[*] 最も単純なアプローチ
+                \item[*] This is the simplest approach.
             \end{itemize}
-            \item[-] 予測分布 $p(t \mid \bs{x})$ をモデル化
+            \item[-] Model the predictive distribution $p(t \mid \bs{x})$.
             \begin{itemize}
-                \item[*] 実変数に対しては，損失関数として二乗損失関数を選ぶのが一般的であり，\\このとき最適解は $\BE[t \mid \bs{x}]$ となる (1.5.5 節)
+                \item[*] Squared loss is common for real targets.\\The optimal prediction is then $\BE[t \mid \bs{x}]$ (Section 1.5.5).
             \end{itemize}
         \end{itemize}
     \end{itemize}
-    線形回帰モデルは解析的に扱いやすく，より洗練されたモデルの基礎として重要
+    Linear regression is analytically tractable and underlies more elaborate models.
 \end{frame}
 
-\begin{frame}{最も単純な線形回帰モデル}
-    \begin{itembox}[c]{最も単純な線形回帰モデル}
+\begin{frame}{The simplest linear regression model}
+    \begin{itembox}[c]{The simplest linear regression model}
         \vspace{-11pt}
         \begin{equation}
             y(\bs{x},\bs{w}) = w_{0} + w_{1}x_{1} + \cdots + w_{D}x_{D}, \quad \text{where} \quad \bs{x} = (x_{1},\ldots,x_{D})^{\top} \in \BR^{D}.
         \end{equation}
     \end{itembox}
-    \vspace{-22pt}
+    \vspace{-7pt}
     \begin{itemize}
-        \item 単に\underline{線形回帰} (linear regression) と呼ばれる
-        \item パラメータ $w_{0},\ldots,w_{D}$ に関して線形
-        \item 入力変数 $x_{i}$ に関しても線形であるため，表現力に乏しい
+        \item Often called simply \underline{linear regression}.
+        \item Linear in the parameters $w_{0},\ldots,w_{D}$.
+        \item Linearity in the inputs $x_{i}$ limits the functions we can represent.
     \end{itemize}
-    $\longrightarrow$ 入力変数に関して非線形な関数の線形結合を考え，モデルのクラスを拡張
+    $\longrightarrow$ Extend the model by combining nonlinear functions of the inputs.
 \end{frame}
 
-\begin{frame}{線形基底関数モデル}
-    \begin{itembox}[c]{線形基底関数\footnote{\url{https://ja.wikipedia.org/wiki/\%E5\%9F\%BA\%E5\%BA\%95\%E9\%96\%A2\%E6\%95\%B0}}モデル}
+\begin{frame}{Linear basis function models}
+    \begin{itembox}[c]{Linear basis function model\footnote{\url{https://ja.wikipedia.org/wiki/\%E5\%9F\%BA\%E5\%BA\%95\%E9\%96\%A2\%E6\%95\%B0}}}
         \vspace{-11pt}
         \begin{equation} \label{eq:linear basis function model}
-            y(\bs{x},\bs{w}) = \underset{\text{bias項}}{\underline{w_{0}}} + \sum_{j=1}^{M-1} w_{j}\phi_{j}(\bs{x}), \quad \text{where} \quad \bs{x} = (x_{1},\ldots,x_{D})^{\top} \in \BR^{D}.
+            y(\bs{x},\bs{w}) = \underset{\text{bias}}{\underline{w_{0}}} + \sum_{j=1}^{M-1} w_{j}\phi_{j}(\bs{x}), \quad \text{where} \quad \bs{x} = (x_{1},\ldots,x_{D})^{\top} \in \BR^{D}.
         \end{equation}
         \vspace{-11pt}
         \begin{itemize}
-            \item $M$: モデルの表現力を制御するハイパーパラメータ
-            \item $\phi_{j}$: \underline{基底関数} (basis function)
-            \item 基底関数からなる\underline{特徴写像} (feature map) $\bs{\phi}$ により，入力 $\bs{x}$ を\underline{特徴空間} (feature space) へ写像:
+            \item The hyperparameter $M$ controls the model's flexibility.
+            \item Each $\phi_{j}$ is a \underline{basis function}.
+            \item The \underline{feature map} $\bs{\phi}$ uses these functions to map $\bs{x}$ into \underline{feature space}.
             \vspace{-5.5pt}
             \begin{equation}
                 \bs{\phi} \colon \BR^{D} \ni \bs{x} \longmapsto \bs{\phi}(\bs{x}) = (\phi_{1}(\bs{x}),\ldots,\phi_{M-1}(\bs{x}))^{\top} \in \BR^{M-1}
@@ -259,21 +262,21 @@
         \end{itemize}
     \end{itembox}
     \begin{itemize}
-        \vspace{-22pt}
-        \item $\phi_{0}(\bs{x}) \coloneqq 1$ とすれば，式 \eqref{eq:linear basis function model} は $y(\bs{x},\bs{w}) = \sum_{j=0}^{M-1} w_{j}\phi_{j}(\bs{x}) = \bs{w}^{\top}\bs{\phi}(\bs{x})$.
+        \vspace{-7pt}
+        \item With $\phi_{0}(\bs{x}) \coloneqq 1$, equation \eqref{eq:linear basis function model} becomes $y(\bs{x},\bs{w}) = \sum_{j=0}^{M-1} w_{j}\phi_{j}(\bs{x}) = \bs{w}^{\top}\bs{\phi}(\bs{x})$.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{線形基底関数モデルの例: 多項式回帰}
-    \begin{ex}[1変数多項式回帰]
-        データ $(x,t) \in \BR \times \BR$ に対して，$\phi_{j}(x) \coloneqq x^{j}$ とおくと，
+\begin{frame}{Polynomial regression with basis functions}
+    \begin{ex}[Polynomial regression in one variable]
+        For data $(x,t) \in \BR \times \BR$, set $\phi_{j}(x) \coloneqq x^{j}$. Then
         \begin{gather}
             \bs{\phi} \colon \BR \ni x \longmapsto (1,x,x^{2},\ldots,x^{M-1})^{\top} \in \BR^{M},\\
             y(x,\bs{w}) = w_{0} + w_{1}x + w_{2}x^{2} + \cdots + w_{M-1}x^{M-1}.
         \end{gather}
     \end{ex}
-    \begin{ex}[多変数多項式回帰 (e.g. $D=2$)]
-        データ $(\bs{x},t) = ((x_{1},x_{2}),t) \in \BR^{2} \times \BR$ に対して，$\phi_{k,\ell} \coloneqq x_{1}^{k}x_{2}^{\ell}$ とおくと，
+    \begin{ex}[Multivariate polynomial regression (e.g. $D=2$)]
+        For data $(\bs{x},t) = ((x_{1},x_{2}),t) \in \BR^{2} \times \BR$, set $\phi_{k,\ell} \coloneqq x_{1}^{k}x_{2}^{\ell}$. Then
         \begin{gather}
             \bs{\phi} \colon \BR^{2} \ni \bs{x} \longmapsto (1,x_{1},x_{2},x_{1}x_{2},\ldots,x_{1}^{M_{1}-1}x_{2}^{M_{2}-1})^{\top} \in \BR^{M_{1}M_{2}},\\
             y(\bs{x},\bs{w}) = w_{0,0} + w_{1,0}x_{1} + w_{0,1}x_{2} + w_{1,1}x_{1}x_{2} + \cdots w_{M_{1}-1,M_{2}-1}x_{1}^{M_{1}-1}x_{2}^{M_{2}-1}.
@@ -281,45 +284,45 @@
     \end{ex}
 \end{frame}
 
-\begin{frame}{その他の基底関数の例 (1変数の場合)}
+\begin{frame}{Other basis functions in one variable}
     \begin{itemize}
-        \item スプライン関数\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%82\%B9\%E3\%83\%97\%E3\%83\%A9\%E3\%82\%A4\%E3\%83\%B3\%E6\%9B\%B2\%E7\%B7\%9A}}
+        \item Splines\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%82\%B9\%E3\%83\%97\%E3\%83\%A9\%E3\%82\%A4\%E3\%83\%B3\%E6\%9B\%B2\%E7\%B7\%9A}}
         \begin{itemize}
-            \item[-] 多項式では入力空間のある領域の変化が他のすべての領域に及んでしまう
-            \item[-] \underline{入力空間を分割}し，各領域で区分的に多項式をあてはめることにより解決できる
+            \item[-] Changing a polynomial locally affects the fit throughout the input space.
+            \item[-] \underline{Partition the input space} and fit a polynomial on each piece.
         \end{itemize}
-        \item ガウス型基底関数 (動径基底関数, RBF\footnote{\url{https://ja.wikipedia.org/wiki/\%E6\%94\%BE\%E5\%B0\%84\%E5\%9F\%BA\%E5\%BA\%95\%E9\%96\%A2\%E6\%95\%B0}}の例)
+        \item Gaussian basis functions (an example of radial basis functions, or RBFs\footnote{\url{https://ja.wikipedia.org/wiki/\%E6\%94\%BE\%E5\%B0\%84\%E5\%9F\%BA\%E5\%BA\%95\%E9\%96\%A2\%E6\%95\%B0}})
         \begin{equation}
             \phi_{j}(x) = \exp{\left\{-\frac{(x-\mu_{j})^{2}}{2s^{2}}\right\}} \propto \CN(\mu_{j},s^{2}).
         \end{equation}
-        \item シグモイド基底関数
+        \item Sigmoidal basis functions
         \begin{equation}
             \phi_{j}(x) = \sigma\left(\frac{x-\mu_{j}}{s}\right), \quad \text{where} \quad \underset{\text{logistic sigmoid function}}{\underline{\sigma(a) = \frac{1}{1+\exp(-a)}}}.
         \end{equation}
     \end{itemize}
 \end{frame}
 
-\begin{frame}[c]{その他の基底関数の例 (1変数の場合)}
+\begin{frame}[c]{Other basis functions in one variable}
     \begin{figure}
         \centering
         \captionsetup{justification=centering,singlelinecheck=false,skip=6pt}
-        \def\BasisCaptionOne{多項式関数}
-        \def\BasisCaptionTwo{ガウス型基底関数}
-        \def\BasisCaptionThree{シグモイド基底関数}
+        \def\BasisCaptionOne{Polynomials}
+        \def\BasisCaptionTwo{Gaussian functions}
+        \def\BasisCaptionThree{Sigmoids}
         \input{figures/palette.tex}%
         \makebox[\linewidth][c]{\resizebox{12.2cm}{!}{\input{figures/basis.tex}}}
-        \caption{基底関数の例}
+        \caption{Examples of basis functions}
         \vspace{-3pt}
-        {\centering\tiny 参考：Bishop (2006), Figure 3.1。発表者が TikZ で再構成。\par}
+        {\centering\tiny Redrawn in TikZ after Bishop (2006), Figure 3.1.\par}
         \label{fig:3.1}
     \end{figure}
 \end{frame}
 
-\begin{frame}{その他の基底関数の例 (1変数の場合)}
+\begin{frame}{Other basis functions in one variable}
     \begin{itemize}
-        \item $\tanh$ 関数
+        \item The $\tanh$ function
         \begin{itemize}
-            \item[-] 下記の式変形より，ロジスティックシグモイド関数の線形結合と等価 ($\longrightarrow$ 演習 3.1)
+            \item[-] The identity below gives an equivalent linear combination of logistic sigmoids ($\longrightarrow$ Exercise 3.1).
         \end{itemize}
         \begin{align} \label{eq:tanh}
             \begin{aligned}
@@ -327,36 +330,36 @@
                 &= \frac{2}{1 + \exp(-2a)} - \frac{1 + \exp(-2a)}{1 + \exp(-2a)} = 2\underline{\sigma(2a)} - 1.
             \end{aligned}
         \end{align}
-        \item フーリエ基底関数
+        \item Fourier basis functions
         \begin{itemize}
-            \item[-] 様々な周波数の $\sin$ 関数，$\cos$ 関数による級数展開 (cf.フーリエ級数展開)
+            \item[-] Expand in a series of $\sin$ and $\cos$ functions at different frequencies (Fourier series).
         \end{itemize}
-        \item ウェーブレット基底関数\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%82\%A6\%E3\%82\%A7\%E3\%83\%BC\%E3\%83\%96\%E3\%83\%AC\%E3\%83\%83\%E3\%83\%88}}
+        \item Wavelet basis functions\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%82\%A6\%E3\%82\%A7\%E3\%83\%BC\%E3\%83\%96\%E3\%83\%AC\%E3\%83\%83\%E3\%83\%88}}
         \begin{itemize}
-            \item[-] フーリエ基底では周波数ごとに定まる基底関数は入力空間において無限に広がる
-            \item[-] ウェーブレット基底は入力空間でも周波数領域でも局所的
-            \item[-] 詳細は長くなりそうなので，定義と簡単な例のみ確認 (次ページ以降)
+            \item[-] A Fourier basis function at a single frequency extends over the entire input space.
+            \item[-] Wavelets are localized in both input and frequency space.
+            \item[-] The next slides cover the definition and a simple example.
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{その他の基底関数の例 (1変数の場合)}
-    \begin{dfn}[ウェーブレット基底]
-        関数 $\psi \in L^{2}(\BR) = \{f \colon \BR \rightarrow \BC \mid \int_{\BR} |f(x)|^{2} dx < \infty\}$ に対し，関数 $\psi_{m,n}$ を
+\begin{frame}{Other basis functions in one variable}
+    \begin{dfn}[Wavelet basis]
+        Given a function $\psi \in L^{2}(\BR) = \{f \colon \BR \rightarrow \BC \mid \int_{\BR} |f(x)|^{2} dx < \infty\}$, define $\psi_{m,n}$ by
         \begin{equation}
             \psi_{m,n}(t) = 2^{m/2} \psi(2^{m}t - n), \quad m \in \BZ, \quad n \in \BZ
         \end{equation}
-        で定義する．関数列 $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ が $L^{2}(\BR)$ において基底\footnote{すなわち，$\forall f \in L^{2}(\BR)$ に対して，$f = \sum_{m \in \BZ} \sum_{n \in \BZ} \ip{f,\psi_{m,n}} \psi_{m,n}$.}をなすとき，$\psi_{m,n}$ を\underline{ウェーブレット}，$\psi$ をその\underline{マザーウェーブレット}，$\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ を\underline{ウェーブレット基底}という．ウェーブレット基底 $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ が正規直交条件
+        If $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ forms a basis of $L^{2}(\BR)$,\footnote{For the orthonormal expansion, $\forall f \in L^{2}(\BR)$, $f = \sum_{m \in \BZ} \sum_{n \in \BZ} \ip{f,\psi_{m,n}} \psi_{m,n}$.} we call $\psi_{m,n}$ a \underline{wavelet}, $\psi$ the \underline{mother wavelet} and $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ a \underline{wavelet basis}. Suppose $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ satisfies the orthonormality condition
         \begin{equation}
             \ip{\psi_{m,n},\psi_{k,\ell}} = \int_{\BR} \psi_{m,n}(t) \overline{\psi_{k,\ell}(t)} dt = \delta_{mk}\delta_{n\ell}
         \end{equation}
-        を満たすとき，$\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ を\underline{正規直交ウェーブレット基底}という．
+        Then $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ is an \underline{orthonormal wavelet basis}.
     \end{dfn}
 \end{frame}
 
-\begin{frame}{その他の基底関数の例 (1変数の場合)}
-    \begin{ex}[直交ウェーブレットの例: Haar ウェーブレット\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%83\%8F\%E3\%83\%BC\%E3\%83\%AB\%E3\%82\%A6\%E3\%82\%A7\%E3\%83\%BC\%E3\%83\%96\%E3\%83\%AC\%E3\%83\%83\%E3\%83\%88}}]
-        マザーウェーブレット $\psi$ を
+\begin{frame}{Other basis functions in one variable}
+    \begin{ex}[An orthogonal wavelet family---Haar wavelets\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%83\%8F\%E3\%83\%BC\%E3\%83\%AB\%E3\%82\%A6\%E3\%82\%A7\%E3\%83\%BC\%E3\%83\%96\%E3\%83\%AC\%E3\%83\%83\%E3\%83\%88}}]
+        Define the mother wavelet $\psi$ by
         \begin{equation}
             \psi(t) = \begin{dcases}
                 1, & 0 \le t < 1/2, \\
@@ -364,80 +367,80 @@
                 0, & \text{otherwise},
             \end{dcases}
         \end{equation}
-        で定めると，$\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ は直交ウェーブレットとなる．
+        Then $\{\psi_{m,n}\}_{m \in \BZ, n \in \BZ}$ forms an orthogonal family of wavelets.
     \end{ex}
-    Haar ウェーブレットのグラフは次ページ．\\
-    他にもいろいろな直交ウェーブレットがある (気になる人はpdf\footnote{\url{http://wwwcs.ce.nihon-u.ac.jp/lab/moritaleb224w.pdf}}を参照してください)．
+    The next slide plots the Haar wavelets.\\
+    See the linked notes\footnote{\url{http://wwwcs.ce.nihon-u.ac.jp/lab/moritaleb224w.pdf}} for examples of other orthogonal wavelets.
 \end{frame}
 
-\begin{frame}[c]{その他の基底関数の例 (1変数の場合)}
+\begin{frame}[c]{Other basis functions in one variable}
     \begin{figure}
         \centering
         \captionsetup{justification=centering,singlelinecheck=false,skip=6pt}
         \input{figures/palette.tex}%
         \makebox[\linewidth][c]{\resizebox{12.2cm}{!}{\input{figures/wavelet.tex}}}
-        \caption{Haar ウェーブレットの場合の関数 $\psi_{0,0} = \psi, \psi_{0,1}, \psi_{0,2}, \psi_{1,0}, \psi_{1,1}, \psi_{1,2}$}
+        \caption{The functions $\psi_{0,0} = \psi, \psi_{0,1}, \psi_{0,2}, \psi_{1,0}, \psi_{1,1}, \psi_{1,2}$ for Haar wavelets}
         \label{fig:wavelet}
     \end{figure}
 \end{frame}
 
-\section{最尤推定と最小二乗法}
+\section{Maximum likelihood and least squares}
 
-\begin{frame}{最尤推定と最小二乗法の関係}
-    以後の議論は基底関数の形に依らないため，基底関数は特に限定しないことにする．\\
-    また，簡単のため，目標変数 $t$ が1次元の場合を扱う (多次元の場合は 3.1.5 節)．\\
-    \vspace{11pt}
-    ここでは，1章の多項式フィッティングで扱った，最小二乗法と最尤推定との関係をより詳細に議論する．\\
-    1章で見たように，多項式回帰において二乗和誤差関数を最小化するパラメータ $\bs{w}$ は，ガウスノイズモデルの下での最尤推定解と一致する:
+\begin{frame}{How maximum likelihood relates to least squares}
+    The argument works for any choice of basis functions.\\
+    We take a scalar target $t$ for simplicity. Section 3.1.5 treats vector targets.\\
+    \vspace{3pt}
+    We revisit the link between least squares and maximum likelihood in the polynomial curve fitting example from Chapter 1.\\
+    Under Gaussian noise, the weights $\bs{w}$ that minimize the sum of squared errors in polynomial regression also maximize the likelihood.
     \begin{equation}
         t = \underset{\text{deterministic}}{y(\bs{x},\bs{w})} + \underset{\text{stochastic}}{\varepsilon}, \quad \text{where} \quad \varepsilon \sim \CN(0,\sigma^{2}).
     \end{equation}
-    すなわち，目標変数 $t$ の予測分布は，精度パラメータ $\beta$ を用いて，
+    The predictive distribution of $t$ has precision $\beta$.
     \begin{equation}
         p(t \mid \bs{x},\bs{w},\beta) = \CN(t \mid y(\bs{x},\bs{w}), \beta^{-1}), \quad \text{where} \quad \beta^{-1} = \sigma^{2}
     \end{equation}
-    で与えられる．
+
 \end{frame}
 
-\begin{frame}{最尤推定と最小二乗法の関係}
-    1.5.5 節で見たように，二乗損失関数を仮定すれば，入力 $\bs{x}$ の値に対する最適な予測値は目標変数の条件付き期待値
+\begin{frame}{How maximum likelihood relates to least squares}
+    Under squared loss, the optimal prediction for input $\bs{x}$ is the conditional mean of the target (Section 1.5.5).
     \begin{equation}
         \BE[t \mid \bs{x}] = \int_{\BR} tp(t \mid \bs{x})dt = \int_{\BR} t\CN(t \mid y(\bs{x},\bs{w}), \beta^{-1})dt = y(\bs{x},\bs{w})
     \end{equation}
-    で与えられる．
+
     \begin{rmk}
-        ガウスノイズの仮定は，条件付き分布 $p(t \mid \bs{x})$ が単峰性のため，応用場面によっては不適切である可能性がある．
+        Gaussian noise implies a unimodal conditional distribution $p(t \mid \bs{x})$. This can be unsuitable in some applications.
     \end{rmk}
-    $\longrightarrow$ 14.5.1 節で条件付きガウス混合分布への拡張を議論 (多峰性の条件付き分布)
+    $\longrightarrow$ Section 14.5.1 extends the model to conditional Gaussian mixtures, which can have several modes.
 \end{frame}
 
-\begin{frame}{最尤推定と最小二乗法の関係}
-    最尤推定により，予測分布 $p(t \mid \bs{x},\bs{w},\beta)$ のパラメータ $\bs{w},\beta$ を推定する．\\
-    入力 $\mb{X} = \{\bs{x}_{1},\ldots,\bs{x}_{N}\}$ と対応する目標値 $t_{1},\ldots,t_{N}$ からなるデータ集合を考え，$\tb{\ts{t}} = (t_{1},\ldots,t_{N})^{\top}$ とする．各データ点が分布 $\CN(t \mid y(\bs{x},\bs{w}), \beta^{-1})$ から独立に生成されたと仮定すると，尤度関数は，
+\begin{frame}{How maximum likelihood relates to least squares}
+    We fit the parameters $\bs{w},\beta$ of the predictive distribution $p(t \mid \bs{x},\bs{w},\beta)$ by maximum likelihood.\\
+    Let the inputs be $\mb{X} = \{\bs{x}_{1},\ldots,\bs{x}_{N}\}$ with corresponding targets $t_{1},\ldots,t_{N}$. Write $\tb{\ts{t}} = (t_{1},\ldots,t_{N})^{\top}$. If the observations are independent draws from $\CN(t \mid y(\bs{x},\bs{w}), \beta^{-1})$, their likelihood is
     \begin{equation}
         p(\tb{\ts{t}} \mid \mb{X},\bs{w},\beta) = \prod_{n=1}^{N} \CN(t_{n} \mid y(\bs{x}_{n},\bs{w}), \beta^{-1}) = \prod_{n=1}^{N} \CN(t_{n} \mid \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}),\beta^{-1})
     \end{equation}
-    で与えられる．\\
-    教師あり学習問題では，入力変数の分布をモデル化しないため，$\bs{x}$ は条件としてしか現れないので，以後は尤度関数の表記から $\bs{x}$ を省略して $p(\tb{\ts{t}} \mid \bs{w},\beta)$ と書く．
+
+    Here we condition on $\bs{x}$ without modeling its distribution. We omit $\bs{x}$ from the likelihood and write $p(\tb{\ts{t}} \mid \bs{w},\beta)$.
 \end{frame}
 
-\begin{frame}{最尤推定と最小二乗法の関係}
-    このとき，対数尤度関数は，
+\begin{frame}{How maximum likelihood relates to least squares}
+    Taking logarithms gives the log likelihood
     \begin{align}
         \ln p(\tb{\ts{t}} \mid \bs{w},\beta) &= \ln \prod_{n=1}^{N} \CN(t_{n} \mid \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}),\beta^{-1}) = \sum_{n=1}^{N} \ln \CN(t_{n} \mid \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}),\beta^{-1}) \\
         &= \sum_{n=1}^{N} \ln \left(\frac{1}{(2\pi\beta^{-1})^{1/2}} \exp\left(-\frac{(t_{n} - \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}))^{2}}{2\beta^{-1}}\right)\right) \\
         &= \sum_{n=1}^{N} \left(\frac{1}{2} \ln \beta - \frac{1}{2} \ln (2\pi) - \beta \frac{1}{2} (t_{n} - \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}))^{2}\right) \\
         &= \frac{N}{2} \ln \beta - \frac{N}{2} \ln (2\pi) - \beta \underbrace{\frac{1}{2} \sum_{n=1}^{N} (t_{n} - \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}))^{2}}_{E_{D}(\bs{w}):\ \text{sum-of-squares error}} \label{eq:log likelihood function}
     \end{align}
-    となる．最尤推定解を得るには，これを $\bs{w}$ と $\beta$ について最大化すればよい．
+    Maximize this expression over $\bs{w}$ and $\beta$ to obtain the maximum likelihood estimates.
 \end{frame}
 
-\begin{frame}{最尤推定と最小二乗法の関係}
-    式 \eqref{eq:log likelihood function} より，パラメータ $\bs{w}$ に関する対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ の最大化は，二乗和誤差関数 $E_{D}(\bs{w})$ の最小化と等価である．
+\begin{frame}{How maximum likelihood relates to least squares}
+    By \eqref{eq:log likelihood function}, maximizing the log likelihood $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ with respect to $\bs{w}$ is equivalent to minimizing the sum of squared errors $E_{D}(\bs{w})$.
     \begin{itemize}
-        \item ガウスノイズモデル下の最尤推定と最小二乗法との等価性
+        \item Maximum likelihood and least squares under Gaussian noise
     \end{itemize}
-    ここで，以下で与えられる\underline{計画行列} (design matrix)
+    Introduce the \underline{design matrix}
     \begin{equation}
         \bs{\Phi} = \begin{pmatrix}
             \phi_{0}(\bs{x}_{1}) & \phi_{1}(\bs{x}_{1}) & \cdots & \phi_{M-1}(\bs{x}_{1}) \\
@@ -446,93 +449,93 @@
             \phi_{0}(\bs{x}_{N}) & \phi_{1}(\bs{x}_{N}) & \cdots & \phi_{M-1}(\bs{x}_{N})
         \end{pmatrix} \in \BR^{N \times M}
     \end{equation}
-    を考えると，二乗和誤差関数 $E_{D}(\bs{w})$ は
+    We can now write the sum of squared errors $E_{D}(\bs{w})$ as
     \begin{equation}
         E_{D}(\bs{w}) = \frac{1}{2} \sum_{n=1}^{N} (t_{n} - \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}))^{2} = \frac{1}{2} (\tb{\ts{t}} - \bs{\Phi}\bs{w})^{\top} (\tb{\ts{t}} - \bs{\Phi}\bs{w}).
     \end{equation}
 \end{frame}
 
-\begin{frame}{パラメータ $\bs{w}$ に関する対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ の最大化}
-    \vspace{-22pt}
+\begin{frame}{Maximizing $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ with respect to $\bs{w}$}
+    \vspace{-7pt}
     \begin{align}
         E_{D}(\bs{w}) &= \frac{1}{2} (\tb{\ts{t}} - \bs{\Phi}\bs{w})^{\top} (\tb{\ts{t}} - \bs{\Phi}\bs{w}) = \frac{1}{2} \left(\tb{\ts{t}}^{\top} \tb{\ts{t}} - \tb{\ts{t}}^{\top} \bs{\Phi} \bs{w} - \bs{w}^{\top} \bs{\Phi}^{\top} \tb{\ts{t}} + \bs{w}^{\top} \bs{\Phi}^{\top} \bs{\Phi} \bs{w}\right) \\
         &= \frac{1}{2} \left(\bs{w}^{\top} \bs{\Phi}^{\top} \bs{\Phi} \bs{w} - 2 \tb{\ts{t}}^{\top} \bs{\Phi} \bs{w} + \tb{\ts{t}}^{\top} \tb{\ts{t}}\right)
     \end{align}
-    であり，
+    The following properties determine the shape of the objective.
     \begin{enumerate}[(1)]
-        \item $\bs{\Phi}^{\top} \bs{\Phi}$ は対称 $\left(\because \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{\top} = \bs{\Phi}^{\top} \left(\bs{\Phi}^{\top}\right)^{\top} = \bs{\Phi}^{\top} \bs{\Phi}\right)$，
-        \item $\bs{\Phi}^{\top} \bs{\Phi}$ はグラム行列\footnote{\url{https://mathlandscape.com/gram-matrix/}} $\Longrightarrow \bs{\Phi}^{\top} \bs{\Phi} \succeq 0$，
+        \item The matrix $\bs{\Phi}^{\top} \bs{\Phi}$ is symmetric $\left(\because \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{\top} = \bs{\Phi}^{\top} \left(\bs{\Phi}^{\top}\right)^{\top} = \bs{\Phi}^{\top} \bs{\Phi}\right)$.
+        \item It is also a Gram matrix\footnote{\url{https://mathlandscape.com/gram-matrix/}}, $\bs{\Phi}^{\top} \bs{\Phi}$ $\Longrightarrow \bs{\Phi}^{\top} \bs{\Phi} \succeq 0$.
     \end{enumerate}
-    ゆえ，$E_{D}(\bs{w})$ の $\bs{w}$ に関する最小化は制約なし凸2次計画問題\footnote{\url{http://www.me.titech.ac.jp/~mizu_lab/lib/pdf/kougisiryou/suuti/handout/11/suuti_kougi11-6.pdf}}なので，
+    Minimizing $E_{D}(\bs{w})$ over $\bs{w}$ is therefore an unconstrained convex quadratic program\footnote{\url{http://www.me.titech.ac.jp/~mizu_lab/lib/pdf/kougisiryou/suuti/handout/11/suuti_kougi11-6.pdf}}. Hence
     \begin{equation}
         \bs{w}_{\text{ML}} = \argmin_{\bs{w} \in \BR^{M}} E_{D}(\bs{w}) \iff \left.\frac{\partial}{\partial{\bs{w}}} E_{D}(\bs{w})\right|_{\bs{w} = \bs{w}_{\text{ML}}} = 0.
     \end{equation}
 \end{frame}
 
-\begin{frame}{パラメータ $\bs{w}$ に関する対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ の最大化}
-    \vspace{-22pt}
+\begin{frame}{Maximizing $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ with respect to $\bs{w}$}
+    \vspace{-7pt}
     \begin{align}
         \frac{\partial}{\partial{\bs{w}}} \ln p(\tb{\ts{t}} \mid \bs{w},\beta) &= \frac{\partial}{\partial{\bs{w}}} \left(-\beta E_{D}(\bs{w})\right) = - \frac{\beta}{2} \frac{\partial}{\partial{\bs{w}}} (\tb{\ts{t}} - \bs{\Phi}\bs{w})^{\top} (\tb{\ts{t}} - \bs{\Phi}\bs{w}) \\
         &= -\frac{\beta}{2} \frac{\partial}{\partial{\bs{w}}} \left(\bs{w}^{\top} \bs{\Phi}^{\top} \bs{\Phi} \bs{w} - 2 \tb{\ts{t}}^{\top} \bs{\Phi} \bs{w} + \tb{\ts{t}}^{\top} \tb{\ts{t}} \right) \\
         &= - \frac{\beta}{2} \left(2 \bs{\Phi}^{\top} \bs{\Phi} \bs{w} - 2 \bs{\Phi}^{\top} \tb{\ts{t}}\right) = - \beta \left(\bs{\Phi}^{\top} \bs{\Phi} \bs{w} - \bs{\Phi}^{\top} \tb{\ts{t}}\right) \\
         & \qquad \left(\because \frac{\partial}{\partial{\bs{w}}} \bs{w}^{\top} \mb{A} \bs{w} = (\mb{A} + \mb{A}^{\top}) \bs{w}, \quad \frac{\partial}{\partial{\bs{w}}} \bs{a}^{\top} \bs{w} = \bs{a} \right)
     \end{align}
-    ゆえ，\underline{$\bs{\Phi}^{\top}\bs{\Phi}$ が正則ならば}，最尤推定解 $\bs{w}_{\text{ML}}$ は，
+    Thus, \underline{if $\bs{\Phi}^{\top}\bs{\Phi}$ is invertible}, the maximum likelihood estimate $\bs{w}_{\text{ML}}$ is
     \begin{align}
         \left.\frac{\partial}{\partial{\bs{w}}} \ln p(\tb{\ts{t}} \mid \bs{w},\beta)\right|_{\bs{w} = \bs{w}_{\text{ML}}} = 0 &\iff \bs{\Phi}^{\top} \bs{\Phi} \bs{w}_{\text{ML}} - \bs{\Phi}^{\top} \tb{\ts{t}} = 0 \label{eq:maximum likelihood} \\
         &\iff \bs{w}_{\text{ML}} = \left(\bs{\Phi}^{\top}\bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \tb{\ts{t}}. \label{eq:normal equation}
     \end{align}
 \end{frame}
 
-\begin{frame}{パラメータ $\bs{w}$ に関する対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ の最大化}
+\begin{frame}{Maximizing $\ln p(\tb{\ts{t}} \mid \bs{w},\beta)$ with respect to $\bs{w}$}
     \begin{itemize}
-        \item 方程式 \eqref{eq:normal equation} を最小二乗問題の\underline{正規方程式} (normal equation) という．
-        \item 行列 $\bs{\Phi}^{\dagger} \equiv \left(\bs{\Phi}^{\top}\bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \in \BR^{M \times N}$ を行列 $\bs{\Phi}$ の\underline{ムーア-ペンローズの擬似逆行列}\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%83\%A0\%E3\%83\%BC\%E3\%82\%A2\%E3\%83\%BB\%E3\%83\%9A\%E3\%83\%B3\%E3\%83\%AD\%E3\%83\%BC\%E3\%82\%BA\%E9\%80\%86\%E8\%A1\%8C\%E5\%88\%97}} (Moore-Penrose pseudo-inverse matrix) という．
+        \item We call \eqref{eq:normal equation} the \underline{normal equations} for least squares.
+        \item Under this rank condition, $\bs{\Phi}^{\dagger} \equiv \left(\bs{\Phi}^{\top}\bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \in \BR^{M \times N}$ is the \underline{Moore--Penrose pseudoinverse}\footnote{\url{https://ja.wikipedia.org/wiki/\%E3\%83\%A0\%E3\%83\%BC\%E3\%82\%A2\%E3\%83\%BB\%E3\%83\%9A\%E3\%83\%B3\%E3\%83\%AD\%E3\%83\%BC\%E3\%82\%BA\%E9\%80\%86\%E8\%A1\%8C\%E5\%88\%97}} of $\bs{\Phi}$.
         \begin{itemize}
-            \item[-] 通常の逆行列の概念の非正方行列への拡張
-            \item[-] 実際，$\bs{\Phi}$ が正則ならば，$\bs{\Phi}^{-1}$ が存在し，
+            \item[-] This extends the ordinary inverse to rectangular matrices.
+            \item[-] If $\bs{\Phi}$ is invertible, $\bs{\Phi}^{-1}$ exists and
             \begin{equation}
                 \bs{\Phi}^{\dagger} \equiv \left(\bs{\Phi}^{\top}\bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} = \bs{\Phi}^{-1} \left(\bs{\Phi}^{\top}\right)^{-1} \bs{\Phi}^{\top} = \bs{\Phi}^{-1}.
             \end{equation}
-            \item[-] 任意の行列 $\mb{M}$ に対して，定義の4条件を満たす擬似逆行列 $\mb{M}^{\dagger}$ が一意に存在
+            \item[-] Every matrix $\mb{M}$ has a unique pseudoinverse $\mb{M}^{\dagger}$ satisfying the four defining conditions.
         \end{itemize}
-        \item 式 \eqref{eq:maximum likelihood} において $\bs{\Phi}^{\top}\bs{\Phi}$ が正則でない場合については後述．
+        \item We return to \eqref{eq:maximum likelihood} when $\bs{\Phi}^{\top}\bs{\Phi}$ is singular.
         \begin{itemize}
-            \item[-] 計画行列 $\bs{\Phi}$ がフルランクでない場合に発生する (\underline{多重共線性}\footnote{\url{https://ja.wikipedia.org/wiki/\%E5\%A4\%9A\%E9\%87\%8D\%E5\%85\%B1\%E7\%B7\%9A\%E6\%80\%A7}} (Multicollinearity))．
+            \item[-] This occurs when the columns of the design matrix $\bs{\Phi}$ are linearly dependent (\underline{multicollinearity}\footnote{\url{https://ja.wikipedia.org/wiki/\%E5\%A4\%9A\%E9\%87\%8D\%E5\%85\%B1\%E7\%B7\%9A\%E6\%80\%A7}}).
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{パラメータ $\beta$ に関する対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta)$ の最大化}
-    次に，パラメータ $\beta$ に関して対数尤度関数 $\ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta)$ を最大化する．
+\begin{frame}{Maximizing $\ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta)$ with respect to $\beta$}
+    Next maximize $\ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta)$ over $\beta$.
     \begin{align}
         \frac{\partial}{\partial{\beta}} \ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta) &= \frac{\partial}{\partial{\beta}} \left(\frac{N}{2} \ln \beta - \frac{N}{2} \ln (2\pi) - \beta \frac{1}{2} \sum_{n=1}^{N} (t_{n} - \bs{w}_{\text{ML}}^{\top}\bs{\phi}(\bs{x}_{n}))^{2}\right) \\
         &= \frac{N}{2} \frac{1}{\beta} - \frac{1}{2} \sum_{n=1}^{N} (t_{n} - \bs{w}_{\text{ML}}^{\top}\bs{\phi}(\bs{x}_{n}))^{2}
     \end{align}
-    ゆえ，最尤推定解 $\beta_{\text{ML}}$ は，
+    The maximum likelihood estimate $\beta_{\text{ML}}$ therefore satisfies
     \begin{equation}
         \left.\frac{\partial}{\partial{\beta}} \ln p(\tb{\ts{t}} \mid \bs{w}_{\text{ML}},\beta)\right|_{\beta = \beta_{\text{ML}}} = 0 \iff \frac{1}{\beta_{\text{ML}}} = \frac{1}{N} \sum_{n=1}^{N} (\underbrace{t_{n} - \bs{w}_{\text{ML}}^{\top}\bs{\phi}(\bs{x}_{n})}_{\text{residual}})^{2}
     \end{equation}
-    として得られ，$\beta_{\text{ML}}^{-1} = \sigma_{\text{ML}}^{2}$ は回帰関数 $y(\bs{x},\bs{w}_{\text{ML}})$ 周りでの目標値の残差分散で与えられることがわかる．
+    Thus $\beta_{\text{ML}}^{-1} = \sigma_{\text{ML}}^{2}$ measures the residual variance of the targets around the regression function $y(\bs{x},\bs{w}_{\text{ML}})$.
 \end{frame}
 
-\begin{frame}{バイアスパラメータ $w_{0}$ の役割}
-    二乗和誤差関数 $E_{D}(\bs{w})$ において，バイアスパラメータ $w_{0}$ を明示的に書くと，
+\begin{frame}{What the bias parameter $w_{0}$ does}
+    Write the bias $w_{0}$ explicitly in the sum of squared errors $E_{D}(\bs{w})$.
     \begin{gather}
         E_{D}(\bs{w}) = \frac{1}{2} \sum_{n=1}^{N} (t_{n} - \bs{w}^{\top}\bs{\phi}(\bs{x}_{n}))^{2} = \frac{1}{2} \sum_{n=1}^{N} \left(t_{n} - w_{0} - \sum_{j=1}^{M-1} w_{j} \phi_{j}(\bs{x}_{n})\right)^{2} \\
         \Longrightarrow \frac{\partial}{\partial{w_{0}}} E_{D}(\bs{w}) = - \sum_{n=1}^{N} \left(t_{n} - w_{0} - \sum_{j=1}^{M-1} w_{j} \phi_{j}(\bs{x}_{n})\right)
     \end{gather}
-    ゆえ，$E_{D}(\bs{w})$ を最小化するパラメータ $\hat{w}_{0}$ は，
+    The value of $\hat{w}_{0}$ that minimizes $E_{D}(\bs{w})$ satisfies
     \begin{equation}
         \left.\frac{\partial}{\partial{w_{0}}} E_{D}(\bs{w})\right|_{w_{0} = \hat{w}_{0}} = 0 \iff \hat{w}_{0} = \textcolor{red}{\frac{1}{N} \sum_{n=1}^{N} t_{n}} - \sum_{j=1}^{M-1} w_{j} \left(\textcolor{blue}{\frac{1}{N} \sum_{n=1}^{N} \phi_{j}(\bs{x}_{n})}\right) \equiv \textcolor{red}{\overline{t}} - \sum_{j=1}^{M-1} w_{j} \textcolor{blue}{\overline{\phi_{j}}}.
     \end{equation}
-    バイアスパラメータ $w_{0}$ は，訓練データ $\{(\bs{x}_{n}, t_{n})\}_{n=1}^{N}$ に関する，目標値の平均 $\overline{t}$ と，基底関数の値の平均の重み付き和 $\sum_{j=1}^{M-1} w_{j} \overline{\phi_{j}}$ との差を埋め合わせる役割をしている．
+    On the training set $\{(\bs{x}_{n}, t_{n})\}_{n=1}^{N}$, the bias $w_{0}$ offsets the difference between the mean target $\overline{t}$ and the weighted sum of the mean basis values $\sum_{j=1}^{M-1} w_{j} \overline{\phi_{j}}$.
 \end{frame}
 
-\section{最小二乗法の幾何学}
+\section{The geometry of least squares}
 
-\begin{frame}{最小二乗解の幾何学的解釈}
-    計画行列 $\bs{\Phi}$ の第 $j$ 列を $\bs{\varphi}_{j} = (\phi_{j-1}(\bs{x}_{1}),\ldots,\phi_{j-1}(\bs{x}_{N}))^{\top} \in \BR^{N}$ とおくと，
+\begin{frame}{Least squares as a projection}
+    Denote column $j$ of the design matrix $\bs{\Phi}$ by $\bs{\varphi}_{j} = (\phi_{j-1}(\bs{x}_{1}),\ldots,\phi_{j-1}(\bs{x}_{N}))^{\top} \in \BR^{N}$. Then
     \begin{equation}
         \bs{\Phi} = \begin{pmatrix}
             \phi_{0}(\bs{x}_{1}) & \phi_{1}(\bs{x}_{1}) & \cdots & \phi_{M-1}(\bs{x}_{1}) \\
@@ -543,34 +546,34 @@
             \bs{\varphi}_{1} & \bs{\varphi}_{2} & \cdots & \bs{\varphi}_{M}
         \end{pmatrix} \in \BR^{N \times M}.
     \end{equation}
-    このとき，基底関数の数 $M$ がデータ点数 $N$ よりも小さければ\footnote{$M \ge N$ かつ $\bs{\Phi}$ がフルランクならば $\CS = \BR^{N}$.}，$M$ 個のベクトル $\{\bs{\varphi}_{j}\}_{j=1}^{M}$ は $M$ 次元線形部分空間 $\CS \subsetneq \BR^{N}$ を張る:
+    With independent columns and $M$ basis functions for $N$ observations ($M<N$),\footnote{If $M \ge N$ and $\bs{\Phi}$ has full rank, then $\CS = \BR^{N}$.} the $M$ vectors $\{\bs{\varphi}_{j}\}_{j=1}^{M}$ span an $M$-dimensional linear subspace $\CS \subsetneq \BR^{N}$.
     \begin{equation}
         \CS = \text{Im}\, \bs{\Phi} = \text{span}_{\BR}(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}) = \left\{\sum_{j=1}^{M} w_{j} \bs{\varphi}_{j} \ \middle|\ \bs{w} \in \BR^{M}\right\} \subsetneq \BR^{N}.
     \end{equation}
 \end{frame}
 
-\begin{frame}{最小二乗解の幾何学的解釈}
-    ベクトル $\tb{\ts{y}} \in \BR^{N}$ を
+\begin{frame}{Least squares as a projection}
+    Define the vector $\tb{\ts{y}} \in \BR^{N}$ by
     \begin{equation}
         \tb{\ts{y}} \coloneqq (y(\bs{x}_{1},\bs{w}),\ldots,y(\bs{x}_{N},\bs{w}))^{\top}
     \end{equation}
-    で定義すると，$y(\bs{x}_{n},\bs{w}) = \bs{w}^{\top} \bs{\phi}(\bs{x}_{n})$ より，
+    Since $y(\bs{x}_{n},\bs{w}) = \bs{w}^{\top} \bs{\phi}(\bs{x}_{n})$, we have
     \begin{equation}
         \tb{\ts{y}} = (\bs{w}^{\top} \bs{\phi}(\bs{x}_{1}),\ldots,\bs{w}^{\top} \bs{\phi}(\bs{x}_{N}))^{\top} = \bs{\Phi} \bs{w} \in \CS.
     \end{equation}
-    ここで，最小二乗解 $\bs{w}_{\text{ML}}$ は，$\norm{\cdot}_{2}$ をユークリッドノルムとして，
+    Write $\norm{\cdot}_{2}$ for the Euclidean norm. The least squares solution $\bs{w}_{\text{ML}}$ satisfies
     \begin{equation}
         \bs{w}_{\text{ML}} = \argmin_{\bs{w} \in \BR^{M}} E_{D}(\bs{w}) = \argmin_{\bs{w} \in \BR^{M}} \frac{1}{2} \norm{\tb{\ts{t}} - \underbrace{\bs{\Phi}\bs{w}}_{\tb{\ts{y}}}}_{2}^{2}
     \end{equation}
-    で与えられるので，最小二乗解 $\bs{w}_{\text{ML}} \in \BR^{M}$ を求めることは，ユークリッド距離で $\tb{\ts{t}} \in \BR^{N}$ に最も近い $\bs{\Phi} \bs{w} = \tb{\ts{y}} \in \CS$ を選ぶことに相当する．この $\tb{\ts{y}} \in \CS$ は，$\tb{\ts{t}} \in \BR^{N}$ の部分空間 $\CS$ 上への正射影に対応する (次ページ参照)．
+    Finding $\bs{w}_{\text{ML}} \in \BR^{M}$ amounts to choosing the point $\bs{\Phi} \bs{w} = \tb{\ts{y}} \in \CS$ closest to $\tb{\ts{t}} \in \BR^{N}$ in Euclidean distance. This point $\tb{\ts{y}} \in \CS$ is the orthogonal projection of $\tb{\ts{t}} \in \BR^{N}$ onto $\CS$, as the next slide illustrates.
 \end{frame}
 
-\begin{frame}{最小二乗解の幾何学的解釈}
+\begin{frame}{Least squares as a projection}
     \begin{columns}
         \begin{column}{0.5\textwidth}
-        \underline{直観的な説明}
+        \underline{Geometric intuition}
             \begin{itemize}
-                \item $N=3,M=2$ の場合は下図
+                \item The figure shows the case $N=3,M=2$.
             \end{itemize}
             \begin{table}[h]
                 \centering
@@ -585,60 +588,60 @@
                 \input{figures/palette.tex}%
                 \vspace{-14pt}
                 \makebox[\linewidth][c]{\resizebox{5.2cm}{!}{\input{figures/projection.tex}}}
-                \caption{最小二乗解の幾何学的解釈}
+                \caption{Least squares as a projection}
                 \vspace{-3pt}
-                {\centering\tiny 参考：Bishop (2006), Figure 3.2。発表者が TikZ で再構成。\par}
+                {\centering\tiny Redrawn in TikZ after Bishop (2006), Figure 3.2.\par}
                 \label{fig:3.2}
             \end{figure}
         \end{column}
         \begin{column}{0.5\textwidth}
-            \underline{理論的な説明}\\
+            \underline{Derivation}\\
             \vspace{2.5pt}
-            行列 $\bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top}$ は任意のベクトル $\bs{v} \in \BR^{N}$ を $\CS = \text{span}_{\BR}(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M})$ に正射影する ($\because$ 演習 3.2)．したがって，
+            The matrix $\bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top}$ projects each vector $\bs{v} \in \BR^{N}$ orthogonally onto $\CS = \text{span}_{\BR}(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M})$ ($\because$ Exercise 3.2). Thus
             \begin{equation}
                 \bs{w}_{\text{ML}} = \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \tb{\ts{t}}
             \end{equation}
-            より，
+            and consequently
             \begin{equation} \label{eq:projection}
                 \hat{\tb{\ts{y}}} = \bs{\Phi} \bs{w}_{\text{ML}} = \bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \tb{\ts{t}}
             \end{equation}
-            は $\tb{\ts{t}} \in \BR^{N}$ の部分空間 $\CS$ 上への正射影となっている．
+            is the orthogonal projection of $\tb{\ts{t}} \in \BR^{N}$ onto the subspace $\CS$.
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{$\bs{\Phi}^{\top} \bs{\Phi}$ が正則でない (非正則に近い) 場合の対処法}
-    式 \eqref{eq:maximum likelihood} において $\bs{\Phi}^{\top} \bs{\Phi}$ が正則でない場合には，最尤推定解 $\bs{w}_{\text{ML}}$ を求められない．\\
-    特に，2つ以上の基底ベクトル $\bs{\varphi}_{j}$ が線形従属の場合，$\rank \bs{\Phi} < \min (M,N)$ となり，このような問題が発生する．また，2つ以上の基底ベクトル $\bs{\varphi}_{j}$ が線形従属に近い場合にも同様の問題が発生し，求まるパラメータ $\bs{w}_{\text{ML}}$ が数値的に不安定になる．\\
-    この問題の対処法として以下のような手法がある．
+\begin{frame}{When $\bs{\Phi}^{\top} \bs{\Phi}$ is singular or nearly singular}
+    If $\bs{\Phi}^{\top} \bs{\Phi}$ is singular, \eqref{eq:maximum likelihood} cannot give us $\bs{w}_{\text{ML}}$ through an ordinary inverse.\\
+    Linear dependence among two or more basis vectors $\bs{\varphi}_{j}$ implies $\rank \bs{\Phi} < \min (M,N)$. Near dependence among the vectors $\bs{\varphi}_{j}$ can make the fitted parameters $\bs{w}_{\text{ML}}$ numerically unstable.\\
+    Consider two approaches.
     \begin{itemize}
-        \item 特異値分解\footnote{\url{https://ja.wikipedia.org/wiki/\%E7\%89\%B9\%E7\%95\%B0\%E5\%80\%A4\%E5\%88\%86\%E8\%A7\%A3}} (singular value decomposition; SVD)
+        \item Singular value decomposition (SVD)\footnote{\url{https://ja.wikipedia.org/wiki/\%E7\%89\%B9\%E7\%95\%B0\%E5\%80\%A4\%E5\%88\%86\%E8\%A7\%A3}}
         \begin{itemize}
-            \item[-] 陽に逆行列 $\left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1}$ を計算せずとも，擬似逆行列 $\bs{\Phi}^{\dagger}$ を計算することができる．
+            \item[-] Compute the pseudoinverse $\bs{\Phi}^{\dagger}$ without explicitly forming $\left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1}$.
         \end{itemize}
-        \item 正則化最小二乗法 ($\longrightarrow$ 3.1.4 節)
+        \item Regularized least squares ($\longrightarrow$ Section 3.1.4)
         \begin{itemize}
-            \item[-] 正則化項を加えることにより，$\bs{\Phi}^{\top} \bs{\Phi}$ が正則でない場合でも最適解 $\bs{w}_{\text{ML}}$ が得られる．
-            \item[-] 特に，$q=2$ (Ridge回帰) の場合は解析的に最適解が求められる．
+            \item[-] Adding a suitable penalty gives a regularized optimum (denoted $\bs{w}_{\text{ML}}$ here) even if $\bs{\Phi}^{\top} \bs{\Phi}$ is singular.
+            \item[-] For $q=2$ (ridge regression), the solution has a closed form.
         \end{itemize}
-        \vspace{-17pt}
+        \vspace{-6pt}
         \begin{table}[h]
                 \centering
-                \begin{tabular}{ccccc}
+                \setlength{\tabcolsep}{2pt}\begin{tabular}{ccccc}
                     minimize & $\norm{\tb{\ts{t}} - \bs{\Phi} \bs{w}}_{2}^{2} + \lambda \norm{\bs{w}}_{q}^{q}$ & subject to & $\bs{w} \in \BR^{M}$,  & where $\norm{\cdot}_{q}$ is $L^{q}$-norm\footnote{\url{https://ja.wikipedia.org/wiki/Lp\%E7\%A9\%BA\%E9\%96\%93}}.
                 \end{tabular}
             \end{table}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{特異値分解定理}
+\begin{frame}{The singular value decomposition theorem}
     \footnotesize
-    \begin{theorem}[特異値分解定理\footnote{証明: \url{https://qiita.com/gyu-don/items/2e4fd7e945d8c349afb5}}]
-        $\mb{M} \in \BC^{m \times n}$ を $\rank \mb{M} = r$ の行列とする．このとき，$\mb{\Sigma} \in \BC^{m \times n}$ が一意に存在し，
+    \begin{theorem}[Singular value decomposition\footnote{A proof appears at \url{https://qiita.com/gyu-don/items/2e4fd7e945d8c349afb5}}]
+        Let $\mb{M} \in \BC^{m \times n}$ have rank $\rank \mb{M} = r$. There is a unique ordered diagonal matrix $\mb{\Sigma} \in \BC^{m \times n}$ of the form below such that
         \begin{equation} \label{eq:SVD}
             \mb{M} = \mb{U} \mb{\Sigma} \mb{V}^{\ast}
         \end{equation}
-        の分解が成り立つ．ただし，$\mb{U},\mb{V}$ はそれぞれ $m \times m$, $n \times n$ のユニタリ行列であり，$\mb{\Sigma}$ は半正定値行列 $\mb{M}\mb{M}^{\ast}$ あるいは $\mb{M}^{\ast}\mb{M}$ の正の固有値\footnote{$\mb{M}\mb{M}^{\ast}$ と $\mb{M}^{\ast}\mb{M}$ の非零固有値は一致する: \url{http://teagis.ip.is.saga-u.ac.jp/svd.pdf}}の平方根 $\sigma_{1} \ge \cdots \ge \sigma_{r} > 0$ および $q = \min(m,n),$ $\sigma_{r+1} = \cdots = \sigma_{q} = 0$ を用いて
+        Here $\mb{U},\mb{V}$ are unitary matrices of sizes $m \times m$ and $n \times n$. The diagonal of $\mb{\Sigma}$ contains the square roots $\sigma_{1} \ge \cdots \ge \sigma_{r} > 0$ of the positive eigenvalues of the positive semidefinite matrices $\mb{M}\mb{M}^{\ast}$ and $\mb{M}^{\ast}\mb{M}$.\footnote{The nonzero eigenvalues of $\mb{M}\mb{M}^{\ast}$ and $\mb{M}^{\ast}\mb{M}$ coincide. See \url{http://teagis.ip.is.saga-u.ac.jp/svd.pdf}.} For $q = \min(m,n),$ set $\sigma_{r+1} = \cdots = \sigma_{q} = 0$. Then
         \begin{equation}
             \mb{\Sigma} = \begin{dcases}
                 \begin{pmatrix}
@@ -655,24 +658,24 @@
                 \mb{O} & & \sigma_{q}
             \end{pmatrix}
         \end{equation}
-        で与えられる．分解 \eqref{eq:SVD} を $\mb{M}$ の\underline{特異値分解}，$\sigma_{1},\ldots,\sigma_{q}$ を $\mb{M}$ の\underline{特異値}と呼ぶ．
+        We call \eqref{eq:SVD} a \underline{singular value decomposition} of $\mb{M}$ and $\sigma_{1},\ldots,\sigma_{q}$ the \underline{singular values} of $\mb{M}$.
     \end{theorem}
 \end{frame}
 
-\begin{frame}{特異値分解の計算と幾何学的解釈}
+\begin{frame}{Computing and interpreting the SVD}
     \begin{columns}
         \begin{column}{0.5\textwidth}
-            ユニタリ行列による変換は等長変換なので，特異値分解 $\mb{M} = \mb{U} \mb{\Sigma} \mb{V}^{\ast}$ におけるそれぞれの線形変換は，
+            Unitary maps preserve distances. Read $\mb{M} = \mb{U} \mb{\Sigma} \mb{V}^{\ast}$ from right to left.
             \begin{itemize}
-                \item $\mb{V}^{\ast}$ : 回転 ($\because$ ユニタリ行列)
-                \item $\mb{\Sigma}$ : 拡大・縮小
-                \item $\mb{U}$ : 回転 ($\because$ ユニタリ行列)
+                \item $\mb{V}^{\ast}$ changes coordinates isometrically ($\because$ unitary).
+                \item $\mb{\Sigma}$ scales the axes.
+                \item $\mb{U}$ changes coordinates isometrically ($\because$ unitary).
             \end{itemize}
-            を表す．また，$\mb{M} = \mb{U} \mb{\Sigma} \mb{V}^{\ast}$ より
+            From $\mb{M} = \mb{U} \mb{\Sigma} \mb{V}^{\ast}$ we obtain
             \begin{equation}
                 \mb{M} \mb{M}^{\ast} = \mb{U} \mb{\Sigma} \mb{\Sigma}^{\top} \mb{U}^{\ast}, \quad \mb{M}^{\ast} \mb{M} = \mb{V} \mb{\Sigma}^{\top} \mb{\Sigma} \mb{V}^{\ast},
             \end{equation}
-            ゆえ，特異値分解における $\mb{U},\mb{V}$ はそれぞれ $\mb{M} \mb{M}^{\ast}, \mb{M}^{\ast} \mb{M}$ の固有値分解によって得られる．
+            We can obtain compatible singular vectors in $\mb{U},\mb{V}$ from eigendecompositions of $\mb{M} \mb{M}^{\ast}, \mb{M}^{\ast} \mb{M}$, respectively.
         \end{column}
         \begin{column}{0.5\textwidth}
             \begin{figure}
@@ -680,134 +683,156 @@
                 \captionsetup{justification=centering,singlelinecheck=false,skip=6pt}
                 \input{figures/palette.tex}%
                 \makebox[\linewidth][c]{\resizebox{5.2cm}{!}{\input{figures/svd.tex}}}
-                \caption{特異値分解の図示}
+                \caption{The SVD in pictures}
                 \label{fig:SVD}
             \end{figure}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{特異値分解による擬似逆行列 $\bs{\Phi}^{\dagger}$ の計算}
-    特異値分解定理により，計画行列 $\bs{\Phi} \in \BR^{N \times M}$ に対して，直交行列 $\mb{U} \in \BR^{N \times N}$, $\mb{V} \in \BR^{M \times M}$ および行列 $\mb{\Sigma} \in \BR^{N \times M}$ が存在し，$\bs{\Phi} = \mb{U} \mb{\Sigma} \mb{V}^{\top}$ の分解が成り立つ．\\
-    いま，$\mb{U},\mb{V}$ は直交行列ゆえ，
+\begin{frame}{Computing the pseudoinverse $\bs{\Phi}^{\dagger}$ with the SVD}
+    The SVD of the design matrix $\bs{\Phi} \in \BR^{N \times M}$ gives orthogonal matrices $\mb{U} \in \BR^{N \times N}$ and $\mb{V} \in \BR^{M \times M}$ and a matrix $\mb{\Sigma} \in \BR^{N \times M}$ such that $\bs{\Phi} = \mb{U} \mb{\Sigma} \mb{V}^{\top}$.\\
+    Orthogonality of $\mb{U},\mb{V}$ gives
     \begin{equation}
         \mb{U}\mb{U}^{\top} = \mb{U}^{\top}\mb{U} = \mb{I}, \quad \mb{V}\mb{V}^{\top} = \mb{V}^{\top}\mb{V} = \mb{I}, \quad \mb{U}^{-1} = \mb{U}^{\top}, \quad \mb{V}^{-1} = \mb{V}^{\top}
     \end{equation}
-    が成り立つことに注意すると，
+    For full column rank we can therefore write
     \begin{align}
         \bs{\Phi}^{\dagger} &= \left(\bs{\Phi}^{\top}\bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} = \left(\mb{V} \mb{\Sigma}^{\top} \mb{U}^{\top} \mb{U} \mb{\Sigma} \mb{V}^{\top}\right)^{-1} \mb{V} \mb{\Sigma}^{\top} \mb{U}^{\top} \\
         &= \mb{V} \left(\mb{\Sigma}^{\top} \mb{\Sigma}\right)^{-1} \mb{V}^{\top} \mb{V} \mb{\Sigma}^{\top} \mb{U}^{\top} = \mb{V} \left(\mb{\Sigma}^{\top} \mb{\Sigma}\right)^{-1} \mb{\Sigma}^{\top} \mb{U}^{\top} \\
         &\equiv \mb{V} \mb{\Sigma}^{\dagger} \mb{U}^{\top}. \qquad (\mb{\Sigma}^{\dagger} \in \BR^{M \times N})
     \end{align}
-    \vspace{11pt}
-    ただし，$\mb{\Sigma}^{\dagger} \equiv \left(\mb{\Sigma}^{\top} \mb{\Sigma}\right)^{-1} \mb{\Sigma}^{\top}$ は，$\mb{\Sigma}$ の非零成分\footnote{数値計算では，許容誤差よりも大きい要素のみが非零と見なされ，他の要素は0に置き換えられる．}の逆数を成分とする行列の転置．
+    \vspace{3pt}
+    Here $\mb{\Sigma}^{\dagger} \equiv \left(\mb{\Sigma}^{\top} \mb{\Sigma}\right)^{-1} \mb{\Sigma}^{\top}$. In general, invert only the nonzero entries of $\mb{\Sigma}$ and transpose the result.\footnote{In numerical work, keep only singular values above the tolerance and replace the others with zero.}
 \end{frame}
 
-\section{まとめ}
+\section{Summary}
 
-\begin{frame}{まとめ}
+\begin{frame}{Summary}
     \begin{itemize}
-        \item 線形基底関数モデル
+        \item Linear basis function models
         \begin{itemize}
-            \item[-] 基底関数 $\phi_{j}$ からなる特徴写像 $\bs{\phi}$ によって線形回帰モデルを拡張
-            \item[-] 様々な基底関数が使われる
+            \item[-] A feature map $\bs{\phi}$ built from basis functions $\phi_{j}$ extends linear regression.
+            \item[-] We can choose from many families of basis functions.
         \end{itemize}
-        \item 最尤推定と最小二乗法
+        \item Maximum likelihood and least squares
         \begin{itemize}
-            \item[-] 最小二乗解とガウスノイズモデル下の最尤推定解は一致
-            \item[-] 計画行列 $\bs{\Phi}$ がフルランクならば，最小二乗解 $\bs{w}_{\text{ML}}$ は解析的に求められる
+            \item[-] Under Gaussian noise, the least squares and maximum likelihood estimates agree.
+            \item[-] Full column rank of $\bs{\Phi}$ gives a closed-form least squares solution $\bs{w}_{\text{ML}}$.
         \end{itemize}
-        \item 最小二乗法の幾何学
+        \item The geometry of least squares
         \begin{itemize}
-            \item[-] 最小二乗解 $\bs{w}_{\text{ML}}$ の求解は，訓練データの目標値からなるベクトル $\tb{\ts{t}} \in \BR^{N}$ のモデル空間 $\CS = \text{Im}\, \bs{\Phi} = \text{span}_{\BR}(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M})$ 上への正射影を求めることに対応する
-            \item[-] $\bs{\Phi}^{\top} \bs{\Phi}$ が非正則に近い場合の対処法
+            \item[-] Computing $\bs{w}_{\text{ML}}$ corresponds to projecting the training targets $\tb{\ts{t}} \in \BR^{N}$ orthogonally onto the model space $\CS = \text{Im}\, \bs{\Phi} = \text{span}_{\BR}(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M})$.
+            \item[-] When $\bs{\Phi}^{\top} \bs{\Phi}$ is nearly singular
             \begin{itemize}
-                \item[*] 特異値分解
-                \item[*] 正則化最小二乗法
-                \item[*] 正則化の一種として，主成分回帰\footnote{\url{https://en.wikipedia.org/wiki/Principal_component_regression}} (principal component regression; PCR) などもある
+                \item[*] Singular value decomposition
+                \item[*] Regularized least squares
+                \item[*] Another form of regularization is principal component regression (PCR)\footnote{\url{https://en.wikipedia.org/wiki/Principal_component_regression}}.
             \end{itemize}
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-\section{演習問題 (Appendix)}
+\section{Appendix exercises}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{6.5pt}{0cm}\selectfont
-    \begin{block}{演習 3.1 (基本) \fbox{www}}
-        $\tanh$ 関数とロジスティックシグモイド関数は次のように関係付けられることを示せ．
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 3.1 (basic) \fbox{www}}
+        Show that the $\tanh$ function and the logistic sigmoid satisfy
         \begin{equation} \label{eq:tanh and logistic sigmoid}
             \tanh(a) = 2\sigma(2a) - 1.
         \end{equation}
-        さらに，次の形のロジスティックシグモイド関数の線形結合
+        Show that the following linear combination of logistic sigmoids
         \begin{equation}
             y(x,\bs{w}) = w_{0} + \sum_{j=1}^{M} w_{j} \sigma\left(\frac{x-\mu_{j}}{s}\right)
         \end{equation}
-        は次の形の $\tanh$ 関数の線形結合
+        is equivalent to this linear combination of $\tanh$ functions
         \begin{equation}
             y(x,\bs{u}) = u_{0} + \sum_{j=1}^{M} u_{j} \tanh\left(\frac{x-\mu_{j}}{2s}\right)
         \end{equation}
-        と等価であることを示し，新しいパラメータ $\{u_{0},\ldots,u_{M}\}$ ともとのパラメータ $\{w_{0},\ldots,w_{M}\}$ を関係付ける式を求めよ．
+        and express the new parameters $\{u_{0},\ldots,u_{M}\}$ in terms of the original parameters $\{w_{0},\ldots,w_{M}\}$.
     \end{block}
-    (解答) 式 \eqref{eq:tanh} より，式 \eqref{eq:tanh and logistic sigmoid} が成り立つ．これを用いると，
-    \begin{equation}
-        y(x,\bs{u}) = u_{0} + \sum_{j=1}^{M} u_{j} \tanh\left(\frac{x-\mu_{j}}{2s}\right) = u_{0} + \sum_{j=1}^{M} u_{j} \left\{2\sigma\left(\frac{x-\mu_{j}}{s}\right) - 1\right\} = u_{0} - \sum_{j=1}^{M} u_{j} + \sum_{j=1}^{M} 2 u_{j} \sigma\left(\frac{x-\mu_{j}}{s}\right)
-    \end{equation}
-    ゆえ，パラメータの関係式は $w_{0} = u_{0} - \sum_{j=1}^{M} u_{j},\ w_{j} = 2 u_{j}\ (j=1,\ldots,M)$ で与えられる．
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 3.2 (標準)}
-        行列
+\begin{frame}{Solution to Exercise 3.1}
+    \footnotesize
+    \textbf{Solution.} Equation \eqref{eq:tanh} gives \eqref{eq:tanh and logistic sigmoid}. Substituting yields
+    \begin{align*}
+        y(x,\bs{u}) &= u_{0} + \sum_{j=1}^{M} u_{j} \tanh\left(\frac{x-\mu_{j}}{2s}\right) \\
+        &= u_{0} + \sum_{j=1}^{M} u_{j} \left\{2\sigma\left(\frac{x-\mu_{j}}{s}\right) - 1\right\} \\
+        &= u_{0} - \sum_{j=1}^{M} u_{j} + \sum_{j=1}^{M} 2 u_{j} \sigma\left(\frac{x-\mu_{j}}{s}\right)
+    \end{align*}
+    The parameters therefore satisfy $w_{0} = u_{0} - \sum_{j=1}^{M} u_{j},\ w_{j} = 2 u_{j}\ (j=1,\ldots,M)$.
+\end{frame}
+
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 3.2 (standard)}
+        Show that the matrix
         \begin{equation}
             \bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top}
         \end{equation}
-        は任意のベクトル $\bs{v}$ を $\bs{\Phi}$ の列ベクトルで張られる空間の上に正射影することを示せ．そしてこの結果を使って，最小二乗解 \eqref{eq:normal equation} は図 \ref{fig:3.2} で示した多様体 $\CS$ の上にベクトル $\tb{\ts{t}}$ を正射影することに対応していることを示せ．
+        projects any vector $\bs{v}$ orthogonally onto the span of the columns of $\bs{\Phi}$. Then show that the least squares solution \eqref{eq:normal equation} corresponds to projecting $\tb{\ts{t}}$ orthogonally onto $\CS$ in Figure \ref{fig:3.2}.
     \end{block}
-    (解答) 行列 $\bs{\Phi} = \left(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}\right) \in \BR^{N \times M}$ に対して，部分空間 $\CS \in \BR^{N}$ を $\CS = \text{span}_{\BR}\left(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}\right)$ とおく．任意のベクトル $\bs{v} \in \BR^{N}$ の $\CS$ 上への正射影 $\bs{p}$ は，$\bs{w} = (w_{1},\ldots,w_{M}) \in \BR^{M}$ を用いて，$\bs{p} = \sum_{j=1}^{M} w_{j} \bs{\varphi}_{j} = \bs{\Phi} \bs{w}$ と表せる．このとき，ベクトル $\bs{v} - \bs{p}$ と $\CS$ の基底 $\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}$ は直交するので，
+    \textbf{Solution.} Given $\bs{\Phi} = \left(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}\right) \in \BR^{N \times M}$, define the subspace $\CS \subseteq \BR^{N}$ by $\CS = \text{span}_{\BR}\left(\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}\right)$. Write the orthogonal projection $\bs{p}$ of $\bs{v} \in \BR^{N}$ onto $\CS$ as $\bs{p} = \sum_{j=1}^{M} w_{j} \bs{\varphi}_{j} = \bs{\Phi} \bs{w}$ for some $\bs{w} = (w_{1},\ldots,w_{M}) \in \BR^{M}$. The residual $\bs{v} - \bs{p}$ is orthogonal to every basis vector $\bs{\varphi}_{1},\ldots,\bs{\varphi}_{M}$ of $\CS$. Hence
     \begin{align}
         \ip{\bs{v} - \bs{p}, \bs{\varphi}_{j}} = 0, \quad \forall j \in \{1,\ldots,M\} &\iff \bs{\Phi}^{\top} (\bs{v} - \bs{p}) = 0 \\
         &\iff \bs{\Phi}^{\top} (\bs{v} - \bs{\Phi} \bs{w}) = 0 \\
         &\iff \bs{w} = \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \bs{v}
     \end{align}
-    が成り立つ．したがって，$\bs{v}$ の正射影 $\bs{p}$ は，
+    The projection $\bs{p}$ of $\bs{v}$ is therefore
     \begin{equation}
         \bs{p} = \bs{\Phi} \bs{w} = \bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \bs{v}
     \end{equation}
-    で表されるので，行列 $\bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top}$ は任意のベクトル $\bs{v}$ を $\bs{\Phi}$ の列ベクトルで張られる空間の上に正射影する．最小二乗解 \eqref{eq:normal equation} が多様体 $\CS$ の上にベクトル $\tb{\ts{t}}$ を正射影することに対応していることは，式 \eqref{eq:projection} より成り立つ．\qed
+    Thus $\bs{\Phi} \left(\bs{\Phi}^{\top} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top}$ projects any $\bs{v}$ orthogonally onto the column space of $\bs{\Phi}$. By \eqref{eq:projection}, the least squares solution \eqref{eq:normal equation} corresponds to projecting $\tb{\ts{t}}$ onto $\CS$. \qed
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 3.3 (基本)}
-        それぞれのデータ点 $t_{n}$ に重み要素 $r_{n} > 0$ が割り当てられており，二乗和誤差関数が
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 3.3 (basic)}
+        Assign each observation $t_{n}$ a weight $r_{n} > 0$. Consider the weighted sum of squares
         \begin{equation}
             E_{D}(\bs{w}) = \frac{1}{2} \sum_{n=1}^{N} r_{n} \left\{t_{n} - \bs{w}^{\top} \bs{\phi}(\bs{x}_{n})\right\}^{2}
         \end{equation}
-        となるデータ集合を考える．このとき，この誤差関数を最小にする解 $\bs{w}^{\ast}$ についての式を求めよ．また，(i) ノイズの分散がデータに依存する場合，(ii) データ点に重複がある場合に照らして，それぞれ重み付き二乗和誤差関数の解釈を与えよ．
+        Derive the minimizing weights $\bs{w}^{\ast}$. Interpret the objective for (i) observation-dependent noise variance and (ii) repeated observations.
     \end{block}
-    (解答) 行列 $\mb{R}$ を $\mb{R} = \diag(r_{1},\ldots,r_{N}) \in \BR^{N \times N}$ とすると，
+    \textbf{Solution.} Define $\mb{R}$ by $\mb{R} = \diag(r_{1},\ldots,r_{N}) \in \BR^{N \times N}$. Then
     \begin{align}
         E_{D}(\bs{w}) &= \frac{1}{2} \sum_{n=1}^{N} r_{n} \left\{t_{n} - \bs{w}^{\top} \bs{\phi}(\bs{x}_{n})\right\}^{2} = \frac{1}{2} (\tb{\ts{t}} - \bs{\Phi} \bs{w})^{\top} \mb{R} (\tb{\ts{t}} - \bs{\Phi} \bs{w}) \\
         &= \frac{1}{2} (\tb{\ts{t}}^{\top} - \bs{w}^{\top} \bs{\Phi}^{\top}) \mb{R} (\tb{\ts{t}} - \bs{\Phi} \bs{w}) = \frac{1}{2} (\bs{w}^{\top} \bs{\Phi}^{\top} \mb{R} \bs{\Phi} \bs{w} - 2 \tb{\ts{t}}^{\top} \mb{R} \bs{\Phi} \bs{w} + \tb{\ts{t}}^{\top} \mb{R} \tb{\ts{t}})
     \end{align}
-    ゆえ，
+    Hence
     \begin{equation}
         \frac{\partial}{\partial{\bs{w}}} E_{D}(\bs{w}) = \bs{\Phi}^{\top} \mb{R} \bs{\Phi} \bs{w} - \bs{\Phi}^{\top} \mb{R} \tb{\ts{t}} \quad \Longrightarrow \quad \left.\frac{\partial}{\partial{\bs{w}}} E_{D}(\bs{w})\right|_{\bs{w} = \bs{w}^{\ast}} = 0 \iff \bs{w}^{\ast} = \left(\bs{\Phi}^{\top} \mb{R} \bs{\Phi}\right)^{-1} \bs{\Phi}^{\top} \mb{R} \tb{\ts{t}}.
     \end{equation}
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 3.3 (基本)}
-        それぞれのデータ点 $t_{n}$ に重み要素 $r_{n} > 0$ が割り当てられており，二乗和誤差関数が
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 3.3 (basic)}
+        Assign each observation $t_{n}$ a weight $r_{n} > 0$. Consider the weighted sum of squares
         \begin{equation}
             E_{D}(\bs{w}) = \frac{1}{2} \sum_{n=1}^{N} r_{n} \left\{t_{n} - \bs{w}^{\top} \bs{\phi}(\bs{x}_{n})\right\}^{2}
         \end{equation}
-        となるデータ集合を考える．このとき，この誤差関数を最小にする解 $\bs{w}^{\ast}$ についての式を求めよ．また，(i) ノイズの分散がデータに依存する場合，(ii) データ点に重複がある場合に照らして，それぞれ重み付き二乗和誤差関数の解釈を与えよ．
+        Derive the minimizing weights $\bs{w}^{\ast}$. Interpret the objective for (i) observation-dependent noise variance and (ii) repeated observations.
     \end{block}
-    (解答続き) (i) ノイズの分散がデータに依存する場合，式 \eqref{eq:log likelihood function} より，重み付き二乗和誤差関数はデータ点 $t_{n}$ のノイズの分散が $r_{n}^{-1}$ で与えられている場合の二乗和誤差関数と解釈できる．(ii) データ点に重複がある場合，重み付き二乗和誤差関数はデータ点 $(\bs{x}_{n},t_{n})$ が $r_{n}$ 個重複している場合の二乗和誤差関数と解釈できる．
+    \textbf{Solution, continued.} (i) By \eqref{eq:log likelihood function}, the weight for $t_{n}$ corresponds to a noise variance of $r_{n}^{-1}$. (ii) With integer counts, the same objective results if observation $(\bs{x}_{n},t_{n})$ appears $r_{n}$ times.
 \end{frame}
 
 \end{document}
