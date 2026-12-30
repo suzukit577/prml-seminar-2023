@@ -27,11 +27,12 @@ fi
 mkdir -p "$repo_root/build" "$repo_root/pdf"
 
 cd "$repo_root"
-latexmk -outdir=build tex/linear-regression.tex
-latexmk -outdir=build tex/decision-theory.tex
+decks=(linear-regression decision-theory linear-regression.ja decision-theory.ja)
+for deck in "${decks[@]}"; do
+    latexmk -halt-on-error -interaction=nonstopmode -outdir=build "tex/$deck.tex"
+done
 
-install -m 0644 build/linear-regression.pdf pdf/linear-regression.pdf
-install -m 0644 build/decision-theory.pdf pdf/decision-theory.pdf
-
-printf 'built: %s\n' "$repo_root/pdf/linear-regression.pdf"
-printf 'built: %s\n' "$repo_root/pdf/decision-theory.pdf"
+for deck in "${decks[@]}"; do
+    install -m 0644 "build/$deck.pdf" "pdf/$deck.pdf"
+    printf 'built: %s\n' "$repo_root/pdf/$deck.pdf"
+done

@@ -1,12 +1,12 @@
-\documentclass[uplatex,11pt,dvipdfmx,aspectratio=169,unicode,t]{beamer}
+\documentclass[uplatex,10pt,dvipdfmx,aspectratio=169,unicode,t]{beamer}
 
-% 和文用
+% Japanese typesetting
 \usepackage[utf8]{inputenc}
 \usepackage{bxdpx-beamer}
 \usepackage{pxjahyper}
-\usepackage{minijs} % 和文用
+\usepackage{minijs} % Japanese classes
 %\usefonttheme{serif}
-\renewcommand{\kanjifamilydefault}{\gtdefault} % 和文用
+\renewcommand{\kanjifamilydefault}{\gtdefault} % Use Gothic for Japanese
 \usepackage{mathtools}
 \usepackage{amssymb}
 \usepackage{epic,eepic}
@@ -23,33 +23,33 @@
 \usepackage[english]{babel}
 \usepackage{media9}
 
-% スライドの見た目
+% Slide theme
 \usetheme[
-    block=fill, % ブロックに背景をつける
-    progressbar=foot, % 各スライドの下にプログレスバー
-    numbering=fraction % 合計ページ数を表示
+    block=fill, % Fill blocks
+    progressbar=foot, % Show progress at the foot
+    numbering=fraction % Include the total slide count
 ]{metropolis}
 %\setbeamercolor{structure}{fg=blue}
-\usefonttheme{professionalfonts} % 数式のフォント設定
-\setbeamertemplate{frametitle}[default] % フレームタイトルの色(?)
-\setbeamertemplate{navigation symbols}{} % プログレスバーを非表示
-\setbeamercovered{transparent} % 好みに応じてどうぞ(?)
-\setbeamertemplate{footline}[page number] % ページ下部にページ番号を表示
+\usefonttheme{professionalfonts} % Keep math fonts
+\setbeamertemplate{frametitle}[default] % Default frame titles
+\setbeamertemplate{navigation symbols}{} % Hide navigation symbols
+\setbeamercovered{transparent} % Show covered content faintly
+\setbeamertemplate{footline}[page number] % Page number in footer
 \setbeamerfont{footline}{size=\normalsize,series=\bfseries} %
-\setbeamercolor{footline}{fg=black,bg=black} % footlineの色？
+\setbeamercolor{footline}{fg=black,bg=black} % Footer colors
 
-% ブロックの色
-\setbeamercolor{block title} % ブロックのタイトル部分の色
-{fg=black, bg=white!80!black} % fg: 文字色, bg: 背景色
-\setbeamercolor{block body} % ブロックの中身の色
-{fg=black, bg=black!10!white} % fg: 文字色, bg: 背景色
+% Block colors
+\setbeamercolor{block title} % Title colors
+{fg=black, bg=white!80!black} % Text and background
+\setbeamercolor{block body} % Body colors
+{fg=black, bg=black!10!white} % Text and background
 
-% ページ番号
+% Page numbers
 \setbeamerfont{frame numbering}{size=\large}
 
-% 図表のキャプション設定
+% Captions
 \renewcommand{\figurename}{}
-\renewcommand{\tablename}
+\renewcommand{\tablename}{}
 %\newcommand{\backupbegin}{
 %   \newcounter{framenumberappendix}
 %   \setcounter{framenumberappendix}{\value{framenumber}}
@@ -59,24 +59,24 @@
 %   \addtocounter{framenumber}{\value{framenumberappendix}}
 %}
 
-% フォント基本設定
-\usepackage[T1]{fontenc}%8bit フォント
-\usepackage{textcomp}%欧文フォントの追加
-\usepackage[utf8]{inputenc}%文字コードをUTF-8
-\usepackage{otf}%otfパッケージ
-%\usepackage{lxfonts}%数式・英文ローマン体を Lxfont にする
-%\usepackage{bm}%数式太字
+% Fonts
+\usepackage{lmodern}\usepackage[T1]{fontenc}% 8-bit encoding
+\usepackage{textcomp}% Additional symbols
+\usepackage[utf8]{inputenc}% UTF-8 input
+\usepackage{otf}% OpenType support
+%\usepackage{lxfonts}% Lx fonts
+%\usepackage{bm}% Bold math
 %%%%%%%%%%
 \allowdisplaybreaks[4]
 \setbeamertemplate{enumerate items}[default]
 
-% 目次のフォントサイズ
+% Outline font size
 \setbeamerfont{section number projected}{size=\normalsize}
 \setbeamerfont{section in toc}{size=\normalsize}
 \setbeamerfont{subsection number projected}{size=\footnotesize}
 \setbeamerfont{subsection in toc}{size=\footnotesize}
 
-% セクションページの設定
+% Section pages
 \makeatletter
 \setbeamertemplate{section page}{
     \centering
@@ -98,9 +98,9 @@
 }
 \makeatother
 
-% \metroset{sectionpage=simple} % セクションページの設定その2
+% \metroset{sectionpage=simple} % Alternate section pages
 
-% 数式の定義環境
+% Theorem environments
 \captionsetup{compatibility=false}
 \setbeamertemplate{theorems}[numbered]
 % \newtheorem{definition}{Definition }
@@ -113,12 +113,12 @@
 % \newtheorem{claim}{Claim }
 \def\co{\colon\thinspace}
 
-% 数式番号の設定
+% Equation numbering
 \numberwithin{equation}{section}
-% 参照する数式のみナンバリングする
+% Number only equations referenced in the text
 \mathtoolsset{showonlyrefs=true}
 
-% コマンドの設定
+% Notation
 \newcommand{\BE}{\mathbb{E}}
 \newcommand{\BN}{\mathbb{N}}
 \newcommand{\BP}{\mathbb{P}}
@@ -166,134 +166,137 @@
     ]{}{StrobeMediaPlayback.swf}
 }
 
-% セクションごとの目次ページの設定
+% Show an outline before each section
 \AtBeginSection[]{
     \begin{frame}\frametitle{Outline}
         \tableofcontents[currentsection]
     \end{frame}
 }
 
-\title{PRML輪読会\\決定理論 (1.5.1 節 -- 1.5.3 節)}
+\title{PRML reading group\\Decision theory (Sections 1.5.1--1.5.3)}
 \author{suzukit577}
 \institute{}
-\date{2023年6月--7月}
+\date{June--July 2023}
 
 \begin{document}
 
-\begin{frame}[plain]
-    \titlepage
+\begin{frame}[plain,c]
+    \usebeamertemplate*{title}
+    \usebeamertemplate*{title separator}
+    \usebeamertemplate*{author}
+    \usebeamertemplate*{date}
 \end{frame}
 
 \begin{frame}\frametitle{Outline}
     \tableofcontents
 \end{frame}
 
-\section{決定理論の枠組み}
+\section{How decision theory works}
 
-\begin{frame}{決定理論の枠組み}
-    \underline{決定理論}は，確率論と組み合わせることによって，パターン認識で遭遇する，不確かさを含む状況における\underline{最適な意思決定}を行うことを可能とする．
-    \begin{block}{問題設定}
+\begin{frame}{How decision theory works}
+    \underline{Decision theory} combines with probability theory to identify \underline{optimal decisions} under uncertainty in pattern recognition.
+    \begin{block}{The prediction problem}
         \begin{itemize}
-        \item $\bs{x}$: 入力ベクトル, $\bs{t}$: 目標変数
+        \item The input vector is $\bs{x}$ and the target is $\bs{t}$.
         \begin{itemize}
-            \item 回帰問題: $\bs{t}$ は連続変数
-            \item 分類問題: $\bs{t}$ はクラスラベル
+            \item In regression, $\bs{t}$ is continuous.
+            \item In classification, $\bs{t}$ is a class label.
         \end{itemize}
-        \item 確率分布 $p(\bs{x},\bs{t})$: 入力ベクトルと目標変数に関する不確実性を完全に記述するものであり，訓練データ集合から推論する．
+        \item The joint distribution $p(\bs{x},\bs{t})$ fully describes the uncertainty in the input and target. We infer it from the training set.
     \end{itemize}
     \end{block}
-    実際の応用では $\bs{t}$ の特定の値を予測したり，あるいはより一般に $\bs{t}$ が取り得る値に応じて特定の行動を取ることが多いが，決定理論ではこうした側面を扱う．
+    We often want to predict a particular value of $\bs{t}$ or choose an action based on the possible values of $\bs{t}$. Decision theory addresses both choices.
 \end{frame}
 
-\begin{frame}{決定理論の例 -- 医療診断問題(1)}
-    \begin{block}{例: 医療診断問題}
-        \underline{問題}: 患者の X 線画像を取り，その患者が癌であるかどうかを判定したい．
+\begin{frame}{A diagnostic example (1)}
+    \begin{block}{Classifying X-rays}
+        \underline{Question} Does the patient have cancer?
         \begin{itemize}
-            \item 入力ベクトル $\bs{x}$: 画像のピクセル強度の集合
-            \item 出力変数: $t=0$ (癌であるクラス $\CC_{1}$) or $t=1$ (癌でないクラス $\CC_{2}$)
+            \item The input $\bs{x}$ contains the pixel intensities of an X-ray.
+            \item The target is $t=0$ for cancer (class $\CC_{1}$) or $t=1$ for no cancer (class $\CC_{2}$).
         \end{itemize}
-        \underline{目標}: 新たな患者の X 線画像 $\bs{x}$ が与えられたとき，画像に2つのクラスのどちらかを割り当てること．
+        \underline{Goal} Assign a new patient's X-ray $\bs{x}$ to one of the two classes.
     \end{block}
-    このとき，同時分布 $p(\bs{x},t)$ を推論することにより，状況の完全な確率的記述ができるが，最終的に患者に治療を施すかどうかを決めるために，ある適当な規準の上で最適な決定をする必要がある．
+    The joint distribution $p(\bs{x},t)$ gives a full probabilistic description. To decide whether to offer treatment, we also need a criterion for choosing an action.
 \end{frame}
 
-\begin{frame}{決定理論の例 -- 医療診断問題(2)}
-    与えられた画像に対し，2つのクラスの確率をそれぞれ $p(\CC_{k} \mid \bs{x})$ とすると，これらの確率はベイズの定理より，
+\begin{frame}{A diagnostic example (2)}
+    For a given image, Bayes' theorem gives the two class probabilities $p(\CC_{k} \mid \bs{x})$.
     \begin{equation}
         p(\CC_{k} \mid \bs{x}) = \frac{p(\bs{x} \mid \CC_{k}) p(\CC_{k})}{p(\bs{x})}.
     \end{equation}
-    ここに現れる量はすべて同時分布 $p(\CC_{k},\bs{x})$ から周辺化あるいは適当な変数に関する条件付きの操作によって得られる．
+    All terms follow by marginalizing or conditioning the joint distribution $p(\CC_{k},\bs{x})$.
 
-    $p(\CC_{k})$ をクラス $\CC_{k}$ の事前確率，$p(\CC_{k} \mid \bs{x})$ を対応する事後確率とする．
+    We call $p(\CC_{k})$ the prior probability of class $\CC_{k}$ and $p(\CC_{k} \mid \bs{x})$ its posterior probability.
     \begin{itemize}
-        \item すなわち，$p(\CC_{1})$ は X 線計測をする前に人間が癌である確率であり，$p(\CC_{1} \mid \bs{x})$ は X 線画像に含まれる情報を得たことによって，ベイズの定理を用いて修正された確率．
+        \item For example, $p(\CC_{1})$ is the probability of cancer before the X-ray. Bayes' theorem updates this probability to $p(\CC_{1} \mid \bs{x})$ using the image.
     \end{itemize}
 
-    誤ったクラスに分類する可能性を最小にしたければ，直観的には，高い事後確率を持つクラスを選べばよい．
+    To minimize the chance of an error, it seems natural to choose the class with the larger posterior probability.
 \end{frame}
 
-\section{誤識別率の最小化}
+\section{Minimizing the misclassification rate}
 
-\begin{frame}{誤識別率の最小化}
-    まず，\underline{できるだけ誤識別を少なくしたい}ということだけを目標とすることを考える．
+\begin{frame}{Minimizing the misclassification rate}
+    Suppose our only goal is to \underline{make as few classification errors as possible}.
 
-    決定のためには，$\bs{x}$ の各値に対してクラスを1つ割り当てるための規則が必要であり，これは入力空間を決定領域によって分割すること．
+    A decision rule assigns one class to each input $\bs{x}$. This partitions the input space into decision regions.
     \begin{itemize}
-        \item 決定領域 $\CR_{k}$: クラス $\CC_{k}$ に対応する入力空間の部分集合
-        \item 決定境界: 決定領域の間の境界
+        \item The decision region $\CR_{k}$ contains the inputs assigned to class $\CC_{k}$.
+        \item A decision boundary separates adjacent regions.
     \end{itemize}
-    各決定領域は連続とは限らず，いくつかの領域に分かれることもあり得る．
+    One decision region can have several disconnected parts.
 
-    入力空間の各点 $\bs{x}$ にどのクラスを割り振るかの決定規則はどのように選んでもよい．
+    We are free to choose the rule that assigns a class to each point $\bs{x}$.
 \end{frame}
 
-\begin{frame}{誤識別率の最小化}
-    医療診断問題の例における2クラス分類問題の場合，\underline{誤識別が起きる確率}は，
+\begin{frame}{Minimizing the misclassification rate}
+    In the two-class diagnostic example, we can write the \underline{probability of error} as follows.
     \begin{align} \label{eq:1.1}
         \begin{aligned}
-            p(\text{誤り}) &= p(\bs{x} \in \CR_{1},\CC_{2}) + p(\bs{x} \in \CR_{2},\CC_{1}) \\
+            p(\text{error}) &= p(\bs{x} \in \CR_{1},\CC_{2}) + p(\bs{x} \in \CR_{2},\CC_{1}) \\
             &= \int_{\CR_{1}} p(\bs{x},\CC_{2}) d{\bs{x}} + \int_{\CR_{2}} p(\bs{x},\CC_{1}) d{\bs{x}} \\
             &= \int_{\CR_{1}} p(\CC_{2} \mid \bs{x}) p(\bs{x}) d{\bs{x}} + \int_{\CR_{2}} p(\CC_{1} \mid \bs{x}) p(\bs{x}) d{\bs{x}}.
         \end{aligned}
     \end{align}
     \begin{itemize}
-        \item $p(\text{誤り})$ の最小化 $\iff$ \eqref{eq:1.1} の積分値が小さくなるようなクラスの割り振り
-        \item つまり，$p(\bs{x},\CC_{1}) > p(\bs{x},\CC_{2})$ なら，$\bs{x}$ にはクラス $\CC_{1}$ を割り当てるべき
-        \item $p(\bs{x})$ はクラスに依らず共通なので，$p(\text{誤り})$ の最小化は，事後確率 $p(\CC_{k} \mid \bs{x})$ が最大のクラスへの割り当てと等価
+        \item Minimize $p(\text{error})$ $\iff$ minimize the integrals in \eqref{eq:1.1} by choosing the regions.
+        \item If $p(\bs{x},\CC_{1}) > p(\bs{x},\CC_{2})$, assign $\bs{x}$ to class $\CC_{1}$.
+        \item Since $p(\bs{x})$ is common to all classes, we minimize $p(\text{error})$ by choosing the class with the largest posterior $p(\CC_{k} \mid \bs{x})$.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{誤識別率の最小化}
-    より一般の $K$ クラスの場合は，以下で与えられる\underline{正解の確率}を最大化する方が易しい．
+\begin{frame}{Minimizing the misclassification rate}
+    With $K$ classes it is easier to maximize the \underline{probability of a correct decision}.
     \begin{align} \label{eq:1.2}
         \begin{aligned}
-            p(\text{正解}) &= \sum_{k=1}^{K} p(\bs{x} \in \CR_{k},\CC_{k}) = \sum_{k=1}^{K} \int_{\CR_{k}} p(\bs{x},\CC_{k}) d{\bs{x}} \\
+            p(\text{correct}) &= \sum_{k=1}^{K} p(\bs{x} \in \CR_{k},\CC_{k}) = \sum_{k=1}^{K} \int_{\CR_{k}} p(\bs{x},\CC_{k}) d{\bs{x}} \\
             &= \sum_{k=1}^{K} \int_{\CR_{k}} p(\CC_{k} \mid \bs{x}) p(\bs{x}) d{\bs{x}}.
         \end{aligned}
     \end{align}
     \begin{itemize}
-        \item $p(\text{正解})$ の最大化 $\iff$ \eqref{eq:1.2} の積分値が大きくなるようなクラスの割り振り
-        \item これは各 $\bs{x}$ を $p(\bs{x},\CC_{k})$ が最大となるクラスに割り当てるように決定領域 $\CR_{k}$ を選んだとき最大となる
-        \item $p(\bs{x})$ はクラスに依らず共通なので，$p(\text{正解})$ の最大化は，事後確率 $p(\CC_{k} \mid \bs{x})$ が最大のクラスへの割り当てと等価
+        \item Maximize $p(\text{correct})$ $\iff$ maximize the integrals in \eqref{eq:1.2} by choosing the regions.
+        \item Choose the regions $\CR_{k}$ so that each $\bs{x}$ goes to the class with the largest $p(\bs{x},\CC_{k})$.
+        \item Since $p(\bs{x})$ is common to all classes, we maximize $p(\text{correct})$ by choosing the class with the largest posterior $p(\CC_{k} \mid \bs{x})$.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{誤識別率の最小化: 1次元の入力からなる2クラス分類問題の場合}
+\begin{frame}{Two classes and one input variable}
     \begin{columns}
         \begin{column}{0.55\textwidth}
-            右図のように決定規則を定めると，
+            The boundary on the right gives this rule.
             \begin{itemize}
-                \item $x \ge \widehat{x} \Longrightarrow x\ \text{はクラス}\ \CC_{2}\ \text{に分類}$
-                \item $x < \widehat{x} \Longrightarrow x\ \text{はクラス}\ \CC_{1}\ \text{に分類}$
+                \item $x \ge \widehat{x} \Longrightarrow x\ \text{is assigned to}\ \CC_{2}$
+                \item $x < \widehat{x} \Longrightarrow x\ \text{is assigned to}\ \CC_{1}$
             \end{itemize}
-            となる．このとき，
+            The colored areas show the errors.
             \begin{itemize}
-                \item $x \ge \widehat{x}$ における誤差 $\Longrightarrow$ 青の領域
-                \item $x < \widehat{x}$ における誤差 $\Longrightarrow$ (赤 + 緑) の領域
+                \item Errors for $x \ge \widehat{x}$ $\Longrightarrow$ blue area
+                \item Errors for $x < \widehat{x}$ $\Longrightarrow$ red and green areas
             \end{itemize}
-            であり，決定境界 $\widehat{x}$ の位置を動かしても (青 + 緑) の領域は変わらず，赤の領域のみ変わるので，最適な決定境界は $\widehat{x} = x_{0}$ (両曲線の交点) とわかる．
+            Moving $\widehat{x}$ leaves the blue and green areas' sum unchanged. Only the red area varies. It vanishes at the intersection $\widehat{x} = x_{0}$, the optimal boundary.
 
-            これは，誤識別率最小の決定規則と等価 (入力 $\bs{x}$ の各値を事後確率 $p(\CC_{k} \mid \bs{x})$ の大きい方に分類)．
+            This rule assigns each $\bs{x}$ to the class with the larger posterior $p(\CC_{k} \mid \bs{x})$, minimizing the error rate.
         \end{column}
         \begin{column}{0.45\textwidth}
             \begin{figure}
@@ -301,95 +304,95 @@
                 \captionsetup{justification=centering,singlelinecheck=false,skip=6pt}
                 \input{figures/palette.tex}%
                 \makebox[\linewidth][c]{\resizebox{5.2cm}{!}{\input{figures/decision-boundary.tex}}}
-                \caption{$x$ に対する，2つのクラスの同時分布 $p(x,\CC_{k})$ と決定境界 $x=\widehat{x}$ の模式図}
+                \caption{Joint densities $p(x,\CC_{k})$ over $x$ and boundary $x=\widehat{x}$}
                 \vspace{-3pt}
-                {\centering\tiny 参考：Bishop (2006), Figure 1.24。発表者が TikZ で再構成。\par}
+                {\centering\tiny Redrawn in TikZ after Bishop (2006), Figure 1.24.\par}
                 \label{fig:1.24}
             \end{figure}
         \end{column}
     \end{columns}
 \end{frame}
 
-\section{期待損失の最小化}
+\section{Minimizing expected loss}
 
-\begin{frame}{期待損失の最小化}
-    \underline{誤識別率の最小化}は，分類問題の決定を完全に解決するわけではない．
-    \begin{block}{例: 医療診断問題 (再訪)}
+\begin{frame}{Minimizing expected loss}
+    \underline{Minimizing the error rate} leaves a question open. What if different mistakes have different consequences?
+    \begin{block}{Returning to the diagnostic example}
         \begin{itemize}
-            \item 癌でない患者を誤って癌と診断した場合，さらに検査が必要になる程度で済むが，癌の患者を健康であると診断した場合，治療が足りず，患者が死に至る可能性がある．
-            \item 明らかに，\underline{前者の誤りを増やすことになったとしても，後者の誤りを減らすべき}．
+            \item In this example, a false positive may lead to more tests. A false negative could leave a patient without sufficient treatment and prove fatal.
+            \item Under these assumptions we should \underline{reduce false negatives}, even at the cost of more false positives.
         \end{itemize}
     \end{block}
-    このような問題は，\underline{損失関数}の最小化 ($\iff$ \underline{効用関数}の最大化) によって定式化可能．
+    We can express this goal as minimizing a \underline{loss function} $\iff$ maximizing a \underline{utility function}.
 \end{frame}
 
-\begin{frame}{期待損失の最小化}
-    入力 $\bs{x}$ に対する真のクラスを $\CC_{k}$ とし，$\bs{x}$ を $\CC_{j}$ に割り当てたとしたとき，こうむる損失の値を $L_{kj}$ で表すと，それを $(k,j)$-成分とする\underline{損失行列} $L$ を考えることができる．例えば，癌の例で言えば，損失行列は以下のような形になる:
+\begin{frame}{Minimizing expected loss}
+    Suppose the true class of $\bs{x}$ is $\CC_{k}$. Assigning $\bs{x}$ to $\CC_{j}$ incurs loss $L_{kj}$, entry $(k,j)$ of the \underline{loss matrix} $L$. Consider the following example.
     \begin{equation}
         L = \begin{pmatrix}
             0 & 1000 \\
             1 & 0
         \end{pmatrix}. \qquad \left(k = \begin{dcases}
-            1, & (\text{癌}) \\
-            2 & (\text{正常})
+            1, & (\text{cancer}) \\
+            2 & (\text{no cancer})
         \end{dcases},\ j = \begin{dcases}
-            1, & (\text{癌}) \\
-            2 & (\text{正常})
+            1, & (\text{cancer}) \\
+            2 & (\text{no cancer})
         \end{dcases}\right)
     \end{equation}
-    上記の例では，
+    The example assigns three losses.
     \begin{itemize}
-        \item 正しい決定 ($k=j=1,2$) をすれば損失は無く，
-        \item 健康な患者を癌と診断したとき ($k=2,j=1$) の損失を1とし，
-        \item 癌の患者を健康と診断したとき ($k=1,j=2$) の損失を1000
+        \item A correct decision ($k=j=1,2$) costs nothing.
+        \item A false positive ($k=2,j=1$) costs 1.
+        \item A false negative ($k=1,j=2$) costs 1000.
     \end{itemize}
-    としている．
+
 \end{frame}
 
-\begin{frame}{期待損失の最小化}
-    損失関数を最小にするのが最適解だが，損失関数は\underline{未知である真のクラスに依存}．
+\begin{frame}{Minimizing expected loss}
+    We want to minimize loss, but it \underline{depends on the unknown true class}.
 
-    したがって，与えられた入力ベクトル $\bs{x}$ に対して，真のクラスの不確実性 $p(\bs{x},\CC_{k})$ を用いて，以下で計算される損失の平均 (\underline{期待損失})を最小化．
+    For input $\bs{x}$, we use $p(\bs{x},\CC_{k})$ to average over this uncertainty and minimize the resulting \underline{expected loss}.
     \begin{align}
         \begin{aligned}
             \BE[L] &= \sum_{k} \sum_{j} \int_{\CR_{j}} L_{kj} p(\bs{x},\CC_{k}) d{\bs{x}} = \sum_{j} \int_{\CR_{j}} \sum_{k} L_{kj} p(\bs{x},\CC_{k}) d{\bs{x}} \\
             &= \sum_{j} \int_{\CR_{j}} \textcolor{blue}{\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})} p(\bs{x}) d{\bs{x}}.
         \end{aligned}
     \end{align}
-    各 $\bs{x}$ は決定領域 $\CR_{j}$ のどれかに独立に割り当てることができる．
+    We can independently assign each $\bs{x}$ to a region $\CR_{j}$.
 
-    したがって，事後クラス確率 $p(\CC_{k} \mid \bs{x})$ がわかれば，期待損失を最小化する決定規則は，新たな $\bs{x}$ を $\textcolor{blue}{\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})}$ が最小になるようなクラス $j$ に割り当てることである．
+    Given the posterior probabilities $p(\CC_{k} \mid \bs{x})$, assign a new input $\bs{x}$ to the class $j$ that minimizes $\textcolor{blue}{\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})}$.
 \end{frame}
 
-\section{棄却オプション}
+\section{The reject option}
 
-\begin{frame}{棄却オプション}
-    クラス分類の誤差が起きるのは，入力空間の事後確率 $p(\CC_{k} \mid \bs{x})$ の最大値が1よりも大幅に小さい (同時確率 $p(\bs{x},\CC_{k})$ の値が拮抗している) ときであり，こうした領域は入力 $\bs{x}$ がどのクラスに属するかが不確か．
+\begin{frame}{The reject option}
+    Errors are more likely when the largest posterior $p(\CC_{k} \mid \bs{x})$ is well below one. The joint densities $p(\bs{x},\CC_{k})$ are close and the class of $\bs{x}$ is uncertain.
 
-    応用によっては，このような場合には無理に決定をせず，クラス分類の決定を行ったものに対する誤差を小さくする方がよい (\underline{棄却オプション})．
-    \begin{block}{例: 医療診断問題 (再訪)}
+    Some applications allow us to defer these decisions and reduce the error rate among the cases we do classify. This is the \underline{reject option}.
+    \begin{block}{Returning to the diagnostic example}
         \begin{itemize}
-            \item 正しいクラスに分類できるかどうかがはっきりしている X 線画像は，自動的に分類するシステムを用いることが適当．
-            \item 正しいクラスに分類できるかどうかが曖昧な場合については，専門家の判断にゆだねる (\underline{決定の棄却})．
+            \item In the example, an automated system classifies X-rays when the class is clear.
+            \item It leaves ambiguous cases to a specialist by \underline{rejecting the decision}.
         \end{itemize}
     \end{block}
 \end{frame}
 
-\begin{frame}{棄却オプション}
+\begin{frame}{The reject option}
     \begin{columns}
         \begin{column}{0.5\textwidth}
-            棄却オプションは，\underline{閾値 $\theta$} を導入し，事後確率 $p(\CC_{k} \mid \bs{x})$ の最大値が $\theta$ 以下となるような入力 $\bs{x}$ に対しては決定を棄却することによって実現可能．
+            Choose a \underline{threshold $\theta$}. Reject input $\bs{x}$ if the largest posterior $p(\CC_{k} \mid \bs{x})$ is at most $\theta$.
             \begin{itemize}
-                \item 右図では，2つの事後確率の大きい方が閾値 $\theta$ 以下の場合に入力 $x$ を棄却
+                \item In the figure, reject $x$ when the larger of the two posteriors is at most $\theta$.
             \end{itemize}
-            $K$ クラス分類問題においては，閾値 $\theta$ は
+            For $K$ classes, consider two values of $\theta$.
             \begin{itemize}
-                \item $\theta = 1 \Longrightarrow$ すべての事例が棄却
-                \item $\theta < 1/K \Longrightarrow$ どの事例も棄却されない
+                \item $\theta = 1 \Longrightarrow$ reject every input.
+                \item $\theta < 1/K \Longrightarrow$ reject no inputs.
             \end{itemize}
-            となる ($\because \sum_{k} p(\CC_{k} \mid \bs{x}) = 1$)．
+            This follows because the class probabilities sum to one ($\because \sum_{k} p(\CC_{k} \mid \bs{x}) = 1$).
 
-            このように，$\theta$ の値によって棄却される事例の割合が制御される．
+            Adjusting $\theta$ controls the fraction of rejected inputs.
         \end{column}
         \begin{column}{0.5\textwidth}
             \begin{figure}
@@ -397,96 +400,112 @@
                 \captionsetup{justification=centering,singlelinecheck=false,skip=6pt}
                 \input{figures/palette.tex}%
                 \makebox[\linewidth][c]{\resizebox{5.2cm}{!}{\input{figures/reject-option.tex}}}
-                \caption{棄却オプションの図}
+                \caption{Rejecting uncertain inputs}
                 \vspace{-3pt}
-                {\centering\tiny 参考：Bishop (2006), Figure 1.26。発表者が TikZ で再構成。\par}
+                {\centering\tiny Redrawn in TikZ after Bishop (2006), Figure 1.26.\par}
                 \label{fig:1.26}
             \end{figure}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{棄却オプション}
-    棄却決定がなされたときの損失を考慮した損失行列を与えれば，期待損失を最小にするように棄却の規準を容易に一般化することができる (演習 1.24, Appendix 参照)．
+\begin{frame}{The reject option}
+    Including the cost of rejection in the loss matrix gives a more general rule for minimizing expected loss. See Exercise 1.24 in the appendix.
 
-    \vspace{11pt}
+    \vspace{3pt}
 
-    \begin{block}{演習 1.24 (標準) \fbox{www}}
-        クラス分類問題を考え，クラス $\CC_{k}$ からの入力ベクトルをクラス $\CC_{j}$ と分類したときの損失行列を $L_{kj}$ とし，棄却オプションを選んだときの損失を $\lambda$ とする．このとき期待損失を最小とする決定規準を見つけよ．損失行列が $L_{kj} = 1 - I_{kj}$ のときは，決定規準は 1.5.3 節で議論した棄却規準に帰着されることを確かめよ．また，$\lambda$ と棄却閾値 $\theta$ にはどんな関係があるか？
+    \begin{block}{Exercise 1.24 (standard) \fbox{www}}
+        Let $L_{kj}$ be the loss for assigning a member of $\CC_{k}$ to $\CC_{j}$. Rejecting an input costs $\lambda$. Derive the decision rule that minimizes expected loss. For $L_{kj} = 1 - I_{kj}$, show that it reduces to the rule in Section 1.5.3. How are $\lambda$ and the rejection threshold $\theta$ related?
     \end{block}
 \end{frame}
 
-\section{演習問題 (Appendix)}
+\section{Appendix exercises}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 1.21 (標準)}
-        2つの非負の数 $a$ と $b$ があったとき，$a \le b$ なら $a \le (ab)^{1/2}$ であることを示せ．この結果を使って，2クラスの分類問題の決定領域を誤識別率が最小になるように選ぶと，この確率が
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 1.21 (standard)}
+        For nonnegative $a$ and $b$, show that $a \le b$ implies $a \le (ab)^{1/2}$. Use this to prove the following bound on the error probability for two classes with optimal decision regions.
         \begin{equation}
-            p(\text{誤り}) \le \int \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}}
+            p(\text{error}) \le \int \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}}
         \end{equation}
-        を満たすことを示せ．
+
     \end{block}
-    (解答) $a,b \ge 0$ より，$a \le b \Longrightarrow a^{1/2} \le b^{1/2} \Longrightarrow a \le (ab)^{1/2}$ である．誤識別率が最小となる決定規則は，$p(\bs{x},\CC_{2}) \le p(\bs{x},\CC_{1})$ (resp. $p(\bs{x},\CC_{1}) \le p(\bs{x},\CC_{2})$) なる $\bs{x}$ の決定領域を $\CR_{1}$ (resp. $\CR_{2}$) と選べばよいので，
+    \textbf{Solution.} Since $a,b \ge 0$, we have $a \le b \Longrightarrow a^{1/2} \le b^{1/2} \Longrightarrow a \le (ab)^{1/2}$. To minimize the error rate, assign $\bs{x}$ to $\CR_{1}$ when $p(\bs{x},\CC_{2}) \le p(\bs{x},\CC_{1})$ and to $\CR_{2}$ when $p(\bs{x},\CC_{1}) \le p(\bs{x},\CC_{2})$, breaking ties consistently. Then
     \begin{gather}
         p(\bs{x},\CC_{2}) \le p(\bs{x},\CC_{1}) \Longrightarrow \int_{\CR_{1}} p(\bs{x}, \CC_{2}) d{\bs{x}} \le \int_{\CR_{1}} \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}},\\
         p(\bs{x},\CC_{1}) \le p(\bs{x},\CC_{2}) \Longrightarrow \int_{\CR_{2}} p(\bs{x}, \CC_{1}) d{\bs{x}} \le \int_{\CR_{2}} \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}},
     \end{gather}
-    ゆえ，
+    Summing the two contributions gives
     \begin{equation}
-        p(\text{誤り}) = \int_{\CR_{1}} p(\bs{x}, \CC_{2}) d{\bs{x}} + \int_{\CR_{2}} p(\bs{x}, \CC_{1}) d{\bs{x}} \le \int \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}}. \qed
+        p(\text{error}) = \int_{\CR_{1}} p(\bs{x}, \CC_{2}) d{\bs{x}} + \int_{\CR_{2}} p(\bs{x}, \CC_{1}) d{\bs{x}} \le \int \{p(\bs{x},\CC_{1}) p(\bs{x},\CC_{2})\}^{1/2} d{\bs{x}}. \qed
     \end{equation}
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 1.22 (基本) \fbox{www}}
-        $L_{kj}$ を要素とする損失行列が与えられたとき，期待リスクが最小になるのは，各 $\bs{x}$ に対し，$\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$ を最小にするクラスを選んだときである．損失行列が $L_{kj} = 1 - I_{kj}$ で与えられたとき，これが最大事後確率のクラスを選ぶ規準に帰着されることを確かめよ．ただし，$I_{kj}$ は単位行列の成分を表す．また，この損失行列はどのように解釈できるか？
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 1.22 (basic) \fbox{www}}
+        For loss entries $L_{kj}$, minimize expected risk at each $\bs{x}$ by choosing the class that minimizes $\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$. For $L_{kj} = 1 - I_{kj}$, show that this selects a class of maximum posterior probability. Here $I_{kj}$ is an entry of the identity matrix. What does this loss mean?
     \end{block}
-    (解答) 与えられた損失行列より，
+    \textbf{Solution.} Substituting the loss entries gives
     \begin{align}
         \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) &= \sum_{k} (1 - I_{kj}) p(\CC_{k} \mid \bs{x}) = \sum_{k} p(\CC_{k} \mid \bs{x}) - \sum_{k} I_{kj} p(\CC_{k} \mid \bs{x}) \\
         &= 1 - \sum_{k} I_{kj} p(\CC_{k} \mid \bs{x}) = 1 - p(\CC_{j} \mid \bs{x})
     \end{align}
-    を得る．期待損失が最小になるのは，各 $\bs{x}$ に対し，$\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$ を最小にするクラスを選んだときであり，これは $p(\CC_{j} \mid \bs{x})$ を最大にするクラスを選ぶことと同値であるので，最大事後確率のクラスを選ぶ規準に帰着される．また，損失行列 $L_{kj} = 1 - I_{kj}$ は対角成分が0で，対角成分以外の成分が1であるような行列なので，期待損失の最小化は，誤識別率の最小化と等価である．
+    At each $\bs{x}$, minimizing $\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$ maximizes $p(\CC_{j} \mid \bs{x})$. This recovers the maximum posterior rule. Since $L_{kj} = 1 - I_{kj}$ is zero on the diagonal and one everywhere else, minimizing expected loss minimizes the misclassification rate.
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 1.23 (基本)}
-        一般の場合に，損失行列とクラスに対する事前確率が与えられたときに，期待損失を最小にする規準を導け．
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 1.23 (basic)}
+        Derive the general rule that minimizes expected loss given the loss matrix and the class priors.
     \end{block}
-    (解答) 期待損失を最小にする規準は，損失行列 $L$ と事後確率 $p(\CC_{k} \mid \bs{x})$ を用いて，$\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$ を最小にする規準と等価であった．ここで，事後確率 $p(\CC_{k} \mid \bs{x})$ は，ベイズの定理を用いると，クラスに対する事前確率 $p(\CC_{k})$ を用いて，
+    \textbf{Solution.} For loss matrix $L$ and posteriors $p(\CC_{k} \mid \bs{x})$, we minimize $\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$. Bayes' theorem expresses each posterior $p(\CC_{k} \mid \bs{x})$ in terms of its prior $p(\CC_{k})$.
     \begin{equation}
         p(\CC_{k} \mid \bs{x}) = \frac{p(\bs{x} \mid \CC_{k}) p(\CC_{k})}{p(\bs{x})}
     \end{equation}
-    と書けるので，
+    Substitution gives
     \begin{equation}
         \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) = \frac{1}{p(\bs{x})} \sum_{k} L_{kj} p(\bs{x} \mid \CC_{k}) p(\CC_{k})
     \end{equation}
-    を得る．したがって，
+    Hence the decision rule is
     \begin{equation}
         \argmin_{j} \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) = \argmin_{j} \sum_{k} L_{kj} p(\bs{x} \mid \CC_{k}) p(\CC_{k})
     \end{equation}
-    となる．
+
 \end{frame}
 
-\begin{frame}{演習問題 (Appendix)}
-    \fontsize{7pt}{0cm}\selectfont
-    \begin{block}{演習 1.24 (標準) \fbox{www}}
-        クラス分類問題を考え，クラス $\CC_{k}$ からの入力ベクトルをクラス $\CC_{j}$ と分類したときの損失行列を $L_{kj}$ とし，棄却オプションを選んだときの損失を $\lambda$ とする．このとき期待損失を最小とする決定規準を見つけよ．損失行列が $L_{kj} = 1 - I_{kj}$ のときは，決定規準は 1.5.3 節で議論した棄却規準に帰着されることを確かめよ．また，$\lambda$ と棄却閾値 $\theta$ にはどんな関係があるか？
+\begin{frame}{Appendix exercises}
+    \fontsize{7pt}{8.4pt}\selectfont
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+    \begin{block}{Exercise 1.24 (standard) \fbox{www}}
+        Let $L_{kj}$ be the loss for assigning a member of $\CC_{k}$ to $\CC_{j}$. Rejecting an input costs $\lambda$. Derive the decision rule that minimizes expected loss. For $L_{kj} = 1 - I_{kj}$, show that it reduces to the rule in Section 1.5.3. How are $\lambda$ and the rejection threshold $\theta$ related?
     \end{block}
-    (解答) 棄却を考えない場合は，期待損失の最小化は $\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$ の最小化と等価なので，棄却オプションを考慮したときの期待損失を最小とする決定規準は，
+    \textbf{Solution.} Without rejection we minimize $\sum_{k} L_{kj} p(\CC_{k} \mid \bs{x})$. Allowing rejection gives the following decision rule, where $j$ attains the minimum.
     \begin{align}
-        \min_{j} \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) < \lambda &\Longrightarrow \text{クラス}\ \CC_{j}\ \text{を選択}, \\
-        \min_{j} \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) \ge \lambda &\Longrightarrow \text{棄却}
+        \min_{j} \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) < \lambda &\Longrightarrow \text{choose}\ \CC_{j}, \\
+        \min_{j} \sum_{k} L_{kj} p(\CC_{k} \mid \bs{x}) \ge \lambda &\Longrightarrow \text{reject}
     \end{align}
-    となる．損失行列が $L_{kj} = 1 - I_{kj}$ のときは，演習 1.22 より，期待損失の最小化は $1 - p(\CC_{j} \mid \bs{x})$ の最小化となるので，期待損失を最小とする決定規準は，
+    For $L_{kj} = 1 - I_{kj}$, Exercise 1.22 reduces the objective to $1 - p(\CC_{j} \mid \bs{x})$. The rule becomes
     \begin{align}
-        1 - p(\CC_{j} \mid \bs{x}) < \lambda \iff p(\CC_{j} \mid \bs{x}) > 1 - \lambda &\Longrightarrow \text{クラス}\ \CC_{j}\ \text{を選択}, \\
-        1 - p(\CC_{j} \mid \bs{x}) \ge \lambda \iff p(\CC_{j} \mid \bs{x}) \le 1 - \lambda &\Longrightarrow \text{棄却}
+        1 - p(\CC_{j} \mid \bs{x}) < \lambda \iff p(\CC_{j} \mid \bs{x}) > 1 - \lambda &\Longrightarrow \text{choose}\ \CC_{j}, \\
+        1 - p(\CC_{j} \mid \bs{x}) \ge \lambda \iff p(\CC_{j} \mid \bs{x}) \le 1 - \lambda &\Longrightarrow \text{reject}
     \end{align}
-    となる．したがって，棄却閾値を $\theta = 1 - \lambda$ としたとき，決定規準は 1.5.3 節で議論した棄却規準に帰着される．
+    Setting $\theta = 1 - \lambda$ therefore recovers the rejection rule of Section 1.5.3.
 \end{frame}
 
 \end{document}

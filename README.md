@@ -1,59 +1,61 @@
-# PRML 輪読会 発表資料
+# PRML reading group slides
 
-2023 年に実施した、Christopher M. Bishop の *Pattern Recognition and Machine Learning* を題材とする輪読会の発表資料をまとめた個人アーカイブである。
+[日本語](README.ja.md)
 
-本資料は書籍の著者、Microsoft Research、Springer Nature が作成・承認した公式資料ではない。発表者が輪読会に向けて整理した説明、数式、TeX／TikZ source と、その生成 PDF を収録している。
+I prepared these slides for a 2023 reading group on Christopher M. Bishop’s *Pattern Recognition and Machine Learning*. The decision theory deck asks how the cost of an error changes a classification rule. The regression deck connects likelihood, least squares and orthogonal projection.
 
-## 発表資料
+This personal archive contains my explanations, derivations, TeX and TikZ files, and the PDFs built from them. The book's author, Microsoft Research and Springer Nature have not produced or endorsed these slides.
 
-| 内容 | 参考文献の対応箇所 |
-| --- | --- |
-| [線形回帰モデル](pdf/linear-regression.pdf) | 3.1.1–3.1.2 節 |
-| [決定理論](pdf/decision-theory.pdf) | 1.5.1–1.5.3 節 |
+## Slides
 
-`tex/` と `figures/` を編集可能な source、`pdf/` を source から生成した閲覧用資料とする。中間生成物は `build/` に出力し、Git では管理しない。
+| Topic | Book sections | English | Japanese |
+| --- | --- | --- | --- |
+| Decision theory | 1.5.1–1.5.3 | [PDF](pdf/decision-theory.pdf) | [PDF](pdf/decision-theory.ja.pdf) |
+| Linear regression models | 3.1.1–3.1.2 | [PDF](pdf/linear-regression.pdf) | [PDF](pdf/linear-regression.ja.pdf) |
 
-## ビルド
+## Build both editions
 
-Bash、Make と、`uplatex`、`latexmk`、`dvipdfmx` を含む TeX Live を使用する。環境と使用される TeX toolchain は次のコマンドで確認できる。
+Install Bash, Make and TeX Live with `uplatex`, `latexmk` and `dvipdfmx`. Check the toolchain first.
 
 ```sh
 make check-env
 ```
 
-二つの資料を生成する。
+To build all four PDFs, run the following command at the repository root.
 
 ```sh
 make pdf
 ```
 
-`scripts/build-pdf.sh` は、Git 管理外の `.tooling/2026basic/` に toolchain がある場合はそれを優先し、なければ `PATH` 上の TeX Live を使用する。生成途中のファイルは `build/`、公開用 PDF は `pdf/` に保存する。ビルド時の network access や API key は不要である。
+The build script uses the local toolchain under `.tooling/2026basic/` when available and otherwise looks on `PATH`. It needs no network access or API key. It writes intermediate files to the ignored `build/` directory and copies the completed decks into `pdf/`.
 
-## ディレクトリ構成
+## Editing the slides
+
+Edit the English `.tex` and Japanese `.ja.tex` files under `tex/`. Both use the drawings in `figures/`. Check the notation, assumptions and references side by side after a change. If a PDF differs from its TeX file, rebuild it and review the result before committing both.
 
 ```text
 .
-├── tex/       # 発表資料本体の TeX source
-├── figures/   # TeX／TikZ で作成した図
-├── pdf/       # source から生成した閲覧用 PDF
-├── scripts/   # build と TeX 環境確認
-├── Makefile   # 公開 entry point
-└── latexmkrc  # upLaTeX と dvipdfmx の設定
+├── tex/       # English and Japanese slides
+├── figures/   # Shared TeX and TikZ drawings
+├── pdf/       # Generated slides
+├── scripts/   # Build and environment checks
+├── Makefile   # Build commands
+└── latexmkrc  # upLaTeX and dvipdfmx settings
 ```
 
-## 図版
+## Figures
 
-`figures/` の図は発表者が TeX／TikZ で作成した。一部の模式図は Bishop (2006) の対応する図を参考に再構成しており、対応する Figure 番号を各スライドにも記載している。
+I drew the diagrams in TeX and TikZ. The following drawings adapt figures from Bishop (2006). The slides also cite the corresponding figure numbers.
 
-| source | 参考にした原著の図 |
+| Drawing | Figure in the book |
 | --- | --- |
 | `figures/decision-boundary.tex` | Figure 1.24 |
 | `figures/reject-option.tex` | Figure 1.26 |
 | `figures/basis.tex` | Figure 3.1 |
 | `figures/projection.tex` | Figure 3.2 |
 
-原著図版の著作権と非商用の教育・研究目的における利用条件は、[PRML 公式ページ](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/)を参照する。
+See the [PRML book page](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/) for copyright information and the terms for using the original figures in noncommercial teaching and research.
 
-## 参考文献
+## Reference
 
 - Christopher M. Bishop, [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732), Information Science and Statistics, Springer, New York, 2006. ISBN 978-0-387-31073-2.
